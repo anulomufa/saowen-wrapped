@@ -9,11 +9,14 @@
 
 ## 使用步骤
 
-先下载：[点这里下载 ZIP](../../archive/refs/heads/main.zip)，然后解压。也可以在本页点绿色的 **Code** 按钮，选 **Download ZIP**。
+两种用法，选一种就行：
 
-1. **安装书签**：用电脑浏览器打开 `install.html`，把「扫文导出」按钮拖到书签栏。
+- **在线使用**：直接打开[安装页面](https://anulomufa.github.io/saowen-wrapped/install.html)和[回顾页面](https://anulomufa.github.io/saowen-wrapped/saowen-wrapped.html)。你选择的 CSV 只在自己的设备上读取，不会上传。
+- **下载使用**：[点这里下载 ZIP](https://github.com/anulomufa/saowen-wrapped/archive/refs/heads/main.zip)，然后解压。也可以在 [GitHub 页面](https://github.com/anulomufa/saowen-wrapped)点绿色的 **Code** 按钮，选 **Download ZIP**。
+
+1. **安装书签**：用电脑浏览器打开安装页面（`install.html`），把「扫文导出」按钮拖到书签栏。
 2. **导出**：登录扫文小院，在站内**任何一个页面**点书签栏上的「扫文导出」，不需要先打开自己的书架，导出的始终是你自己的记录。确认后等它读完，会自动下载 `saowen_日期.csv`。
-3. **看回顾**：打开 `saowen-wrapped.html`，选择刚才的 CSV 文件。
+3. **看回顾**：打开回顾页面（`saowen-wrapped.html`），选择刚才的 CSV 文件。
 
 ## 常见问题
 
