@@ -1,0 +1,1660 @@
+<!DOCTYPE html>
+<!-- Saowen Wrapped · 作者 anulomufa (https://github.com/anulomufa) · CC BY-NC 4.0：可以分享和修改，须署名，不得用于商业目的 https://creativecommons.org/licenses/by-nc/4.0/ -->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-f4KB4TevUSDvse7n4hIvSp1o7Dv5alC8gKDqq9tOhTU=' 'sha256-QxYuEhiNfnfmNw5z6LewL4cuC+ugqCN+ZZewl7ou9Zg=' 'sha256-0MR6dBFsY96sN+QMtCaf7qv9WmpC1P4bWEPlQWjinn0=' 'sha256-i1k+rJkzSdArNV3E/5ehB7ZBCmf6gIiqFjaFm1gdvIo=' 'sha256-yoV8ixkgFnfP54PgfosM0W9Y3NjZ1tWTIyTPdZV7kI4='; style-src 'sha256-/mVHKNmoJglKJAycJ5NPzkVQgmdw6R6h3XsWohCIkgE='; img-src data: blob:; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#9bd9f9">
+<title>Saowen Wrapped</title>
+<style>
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
+  body { margin:0; background:#9bd9f9; color:#021f38; font:17px/1.65 -apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif; }
+  .chapter { --bg:#9bd9f9; --ink:#021f38; --muted:#05304f; --line:#5fb4e0; background:var(--bg); color:var(--ink); }
+  #time { --bg:#e7ffff; --ink:#03294a; --muted:#3d6484; --line:#bcdcea; }
+  #taste { --bg:#04477c; --ink:#fff; --muted:#b5d6f2; --line:#2b6fa8; }
+  #backlog { --bg:#d6e9fc; --ink:#03294a; --muted:#3b5f80; --line:#a3c6e6; }
+  #dropped { --bg:#021f38; --ink:#fff; --muted:#b5d6f2; --line:#2f6596; }
+  #persona { --bg:#b4d6f8; --ink:#021f38; --muted:#05304f; --line:#7fb2e4; }
+  .panel { max-width:1000px; margin:0 auto; padding:72px 20px; min-height:100vh; min-height:100svh; display:flex; flex-direction:column; justify-content:center; }
+  .panel.short { min-height:0; }
+  .panel > * { min-width:0; }
+  h1 { font-size:clamp(40px,11vw,96px); line-height:1.1; margin:0 0 16px; font-weight:800; letter-spacing:-.02em; }
+  h2 { font-size:clamp(27px,6.2vw,48px); line-height:1.25; margin:0 0 10px; font-weight:800; text-wrap:balance; }
+  .whole { white-space:nowrap; }
+  h3 { font-size:22px; margin:0 0 12px; }
+  p { margin:0 0 14px; max-width:36em; }
+  .lead { font-size:clamp(20px,4.4vw,30px); line-height:1.45; font-weight:600; }
+  .big { display:block; font-size:clamp(104px,33vw,300px); line-height:.95; font-weight:800; letter-spacing:-.045em; margin:0 0 .08em -.04em; }
+  .verdict { display:block; font-size:clamp(50px,15vw,140px); line-height:1.08; font-weight:800; letter-spacing:-.03em; margin:0 0 .2em; }
+  .muted, .note { color:var(--muted); } .note { font-size:14px; margin-top:16px; }
+  .plot { position:relative; margin-top:22px; touch-action:pan-y; } .plot svg { display:block; overflow:visible; max-width:100%; }
+  .plot svg:focus { outline:none; } .plot svg:focus-visible { outline:3px solid var(--ink); outline-offset:8px; border-radius:4px; }
+  .key { display:flex; flex-wrap:wrap; gap:4px 18px; font-size:14px; color:var(--muted); margin-top:14px; }
+  .key i { display:inline-block; width:12px; height:12px; border-radius:3px; margin-right:6px; vertical-align:-1px; }
+  details { margin-top:16px; font-size:14px; } summary { cursor:pointer; color:var(--muted); padding:6px 0; width:max-content; }
+  .scroll { max-height:320px; overflow:auto; } table { border-collapse:collapse; font-variant-numeric:tabular-nums; }
+  th, td { text-align:left; padding:6px 18px 6px 0; border-bottom:1px solid var(--line); white-space:nowrap; } th { color:var(--muted); font-weight:400; }
+  .two { display:grid; gap:44px; } @media (min-width:820px) { .two { grid-template-columns:1fr 1fr; gap:64px; } }
+  .rank { list-style:none; margin:0; padding:0; } .rank li { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:2px 14px; padding:9px 0; border-bottom:1px solid var(--line); }
+  .rank b { overflow-wrap:anywhere; } .rank span { color:var(--muted); font-size:14px; white-space:nowrap; }
+  .share { display:flex; flex-wrap:wrap; align-items:center; gap:28px; margin-top:44px; padding-top:32px; border-top:1px solid var(--line); }
+  .share img { width:210px; aspect-ratio:3/4; border-radius:12px; display:block; box-shadow:0 0 0 1px var(--line); } .share div { flex:1 1 220px; }
+  .make { margin:14px 0 40px; } .long { max-height:460px; width:236px; overflow:auto; margin-top:16px; border-radius:12px; box-shadow:0 0 0 1px var(--line); } .long img { display:block; width:100%; }
+  button:disabled { opacity:.6; cursor:default; }
+  button { font:inherit; font-weight:700; background:var(--ink); color:var(--bg); border:0; border-radius:999px; padding:12px 26px; min-height:48px; cursor:pointer; display:inline-block; }
+  button:hover { opacity:.88; } button:focus-visible, summary:focus-visible, nav a:focus-visible { outline:3px solid var(--ink); outline-offset:3px; }
+  .panel > button { align-self:flex-start; margin-top:12px; } #end .note + button { margin-top:52px; }
+  body.over { outline:6px dashed #021f38; outline-offset:-14px; }
+  dialog { border:0; border-radius:20px; padding:28px; width:min(440px,calc(100vw - 40px)); background:#fff; color:#03294a; box-shadow:0 24px 80px rgba(2,31,56,.45); }
+  dialog::backdrop { background:rgba(2,31,56,.6); } dialog p { overflow-wrap:anywhere; } dialog h2 { font-size:28px; }
+  dialog div { display:flex; flex-wrap:wrap; gap:10px; margin-top:20px; } dialog button { background:#04477c; color:#fff; } dialog button.plain { background:#d6e9fc; color:#04477c; }
+  dialog button:focus-visible { outline-color:#049ff1; }
+  nav { position:fixed; z-index:5; top:0; left:0; right:0; display:flex; gap:6px; padding:0 12px; background:var(--nav,#9bd9f9); color:var(--navink,#021f38); transition:background .3s; }
+  nav a { flex:1; color:inherit; text-decoration:none; font-size:13px; text-align:center; padding:12px 0 9px; border-top:4px solid; border-color:color-mix(in srgb,currentColor 28%,transparent); }
+  nav a.on { border-color:currentColor; font-weight:700; }
+  #tip { position:fixed; z-index:9; pointer-events:none; background:#fff; color:#191919; border-radius:10px; padding:8px 12px; font-size:13px; line-height:1.5; box-shadow:0 6px 24px rgba(0,0,0,.35); max-width:250px; }
+  #tip .t { color:#666; } #tip b { font-size:15px; } #tip i { display:inline-block; width:12px; height:3px; border-radius:2px; margin-right:6px; vertical-align:4px; }
+  .hidden { display:none !important; }
+  @media (prefers-reduced-motion:no-preference) {
+    .anim .reveal { opacity:0; transform:translateY(36px); transition:opacity .7s,transform .8s cubic-bezier(.2,.8,.2,1); } .anim .seen .reveal, .anim .seen.reveal { opacity:1; transform:none; }
+    .anim .plot .pop { opacity:0; transform:scale(.2); transform-box:fill-box; transform-origin:center; } .anim .plot.seen .pop { animation:pop .5s cubic-bezier(.2,1.5,.4,1) var(--d,0ms) both; }
+    .anim .plot .fall { opacity:0; } .anim .plot.seen .fall { animation:fall .55s cubic-bezier(.3,1.3,.5,1) var(--d,0ms) both; }
+    .anim .plot .grow { transform:scaleY(0); transform-box:fill-box; transform-origin:bottom; } .anim .plot.seen .grow { transform:none; transition:transform .8s cubic-bezier(.2,.8,.2,1); }
+    .anim .plot .draw { stroke-dasharray:1; stroke-dashoffset:1; } .anim .plot.seen .draw { stroke-dashoffset:0; transition:stroke-dashoffset 1.8s ease-in-out; }
+    .anim .plot .fade { opacity:0; } .anim .plot.seen .fade { opacity:1; transition:opacity .6s 1.3s; }
+    @keyframes pop { to { opacity:1; transform:none; } } @keyframes fall { from { opacity:0; transform:translateY(-40px); } to { opacity:1; transform:none; } }
+  }
+  @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+</style>
+</head>
+<body>
+<nav id="nav" class="hidden"></nav>
+<input type="file" id="file" accept=".csv,text/csv" class="hidden">
+<main>
+  <section class="chapter" id="intro"></section>
+  <div id="story" class="hidden">
+    <section class="chapter" id="time"></section>
+    <section class="chapter" id="taste"></section>
+    <section class="chapter" id="backlog"></section>
+    <section class="chapter" id="dropped"></section>
+    <section class="chapter" id="persona"></section>
+    <section class="chapter" id="end"></section>
+  </div>
+</main>
+<dialog id="wrong" aria-labelledby="wrongTitle"></dialog>
+<div id="tip" class="hidden" role="status"></div>
+<script>/* 回顾页面上的全部文字，按出现的顺序排列。All text on the dashboard, in the order it appears.
+ *
+ * 怎么改：只改引号里面的字，存盘后运行  node tools/build.mjs
+ *   · {花括号} 会换成数字或名字，可以挪位置或删掉，但不要改里面的英文。写错了，生成时会提示。
+ *   · 想换行就写 \n。引号请用「」，不要用英文双引号 "。
+ *   · 「想看」「看过」「搁置」「抛弃」「在看」是扫文小院自己的状态名，图里直接沿用，不在这里改。
+ */
+(function (root) {
+  "use strict";
+  const TEXT = {
+
+    // ───────── 四个章节的名字：顶部导航和分享卡片右上角 ─────────
+    sections: { time: "时间线", taste: "阅读偏好", backlog: "待看", dropped: "弃文", persona: "读者画像" },
+
+    // ───────── 打开页面，还没选文件 ─────────
+    start: {
+      tabTitle: "Saowen Wrapped · 我的扫文回顾",          // 浏览器标签页
+      title: "我的扫文回顾",
+      lead: "选择你从扫文小院导出的阅读记录，看看这些年你都读了什么。",
+      button: "选择 CSV 文件",
+      privacy: "也可以把文件直接拖进来。文件只在你自己的设备上读取，不会上传到任何地方。",
+    },
+
+    // ───────── 选错文件时弹出 ─────────
+    wrongFile: {
+      title: "这个文件不对",
+      notShelf: "「{file}」里没有找到书架记录。请选从扫文小院导出的 CSV，文件名一般是 saowen_日期.csv。",
+      empty: "「{file}」是书架导出的格式，但里面一条记录都没有。请重新导出一次，或者换一个文件。",
+      tooBig: "「{file}」太大了，不像是书架导出的文件。这里最多能打开 50 MB、50000 条记录的 CSV。",
+      broken: "「{file}」没能读出来，文件可能损坏了。请重新导出一次，或者换一个文件。",
+      button: "换一个文件",
+      back: "继续看刚才的回顾",                            // 只在已经有回顾时出现
+      close: "关闭",                                      // 还没有回顾时出现
+    },
+
+    // ───────── 开头：一个大数字（总篇数） ─────────
+    intro: {
+      since: "从 {month} 到现在，你在扫文小院标记了这么多篇文。",
+      past: "从 {from} 到 {to}，你在扫文小院标记了这么多篇文。",   // 一年以上没有动过书架时
+      noDates: "你在扫文小院标记了这么多篇文。",            // 整份文件都没有日期时
+      next: "下滑查看更多......",
+      // 文件里有看不懂的内容时，用小字说明
+      partial: "这份文件是没有导出完的记录，下面的数字会偏少。",
+      cut: "文件的结尾不完整，后面可能少了一些记录。",
+      skipped: "有 {n} 条记录没有算进来：{why}。",
+      whyStatus: "状态不认识 {n} 条", whyTitle: "没有书名 {n} 条", whyTorn: "格式错乱 {n} 条",
+      badDates: "有 {n} 条的日期看不懂，当作没有日期。", badRatings: "有 {n} 条的评分不在 0–5 星之间，当作没有打分。",
+    },
+
+    // ───────── 时间线 · 日历热力图 ─────────
+    heatmap: {
+      title: "{month}，你在高强度扫文",
+      body: "你在那个月记录了 {n} 篇文。",
+      stopped: "最后一次改动是 {date}。",                  // 一年以上没有动过书架时
+      blankYear: "{from} 年没有记录", blankYears: "{from}–{to} 年没有记录",   // 整年空白时，收成一行
+      yearCount: "{days} 天 · {n} 篇",                     // 每年右上角
+      legendOne: "1 篇",
+      tipBulk: " · 批量整理", tipCount: "篇有改动",
+      table: ["月份", "改动", "看过", "想看", "其他"],
+      cardHero: "{month}", cardLine: "是我扫文最多的一个月，有 {n} 篇记录",
+    },
+
+    // ───────── 时间线 · 书架生长图 ─────────
+    growth: {
+      titleWant: "想看比看过多 {n} 篇", titleRead: "看过比想看多 {n} 篇", titleEven: "想看和看过刚好一样多",
+      narrower: "不过差距没有比一年前更大。", ahead: "你读得比囤得快。",
+      stopped: "书架停在 {month}，图也画到那里。",          // 一年以上没有动过书架时，代替上面几句
+      undated: "另有 {n} 篇没有日期，没有画进来。",
+      tipAdded: "（本月 +{n}）", tipAddedDay: "（当天 +{n}）", day: "日期",   // 后两个用在不到两个月的新书架上，那张图按天画
+      table: ["月份", "想看累计", "看过累计", "抛弃累计", "想看新增", "看过新增", "抛弃新增"],
+      cardHero: "{n} 篇", cardLine: "看过 {read} 篇，想看 {want} 篇，抛弃 {drop} 篇{rest}",
+      cardLinePast: "看过 {read} 篇，想看 {want} 篇，抛弃 {drop} 篇{rest}，书架停在 {month}",
+      cardOthers: "，在看和搁置 {n} 篇", cardUndated: "，没有日期 {n} 篇",   // 填进上面的 {rest}，没有就不写
+    },
+
+    // ───────── 阅读偏好 · 词云 ─────────
+    cloud: {
+      titleTwo: "读得最多的是「{top}」，更偏爱的是「{liked}」",   // 打分最高的标签和读得最多的不同
+      titleOne: "你最常读的是「{top}」",
+      titlePart: "贴了标签的文里，「{top}」最多",            // 有标签的文不到四分之一时
+      bodyTwo: "「{liked}」有 {n} 篇，平均 {avg}★；你所有打分的平均是 {mean}★。",
+      bodyOne: "{total} 篇有标签的文里，有 {n} 篇是「{top}」文。",
+      above: "打分高于你的平均", near: "差不多，或打过分的太少", below: "低于你的平均",
+      note: "一共有 {n} 个不同的标签，图上是最常用的一些。",
+      basis: "你给 {tagged} 篇文打过标签，占你读过的 {pct}%。",
+      tipCount: "篇", tipAvg: "平均打分（{n} 篇打过分）",
+      table: ["标签", "篇数", "平均打分", "打过分的篇数"],
+      cardLine: "是我最常用的标签，共 {n} 篇", cardLinePart: "是我最常用的标签，共 {n} 篇",
+      cardAbove: "打分高于平均", cardNear: "差不多", cardBelow: "低于平均",
+    },
+
+    // ───────── 阅读偏好 · 每年前五名 ─────────
+    ranks: {
+      titleChanged: "从「{from}」到「{to}」", titleSame: "兜兜转转，还是「{to}」",
+      skipped: "跳过了不到 5 篇文有标签的年份。",
+      yearBooks: "{n} 篇", yearThin: "{n} 篇·样本少",       // 年份下面的小字
+      tipTitle: "{year} 年第 {rank} 名 · {tag}", tipCount: "篇，占这年 {pct}%",
+      table: ["年份", "有标签的篇数", "前五名"],
+    },
+
+    // ───────── 阅读偏好 · 标签关系网 ─────────
+    network: {
+      title: "「{a}」和「{b}」最常一起出现",
+      body: "有 {n} 篇文同时用了这两个标签。",
+      note: "连线表示两个标签在同一篇文里出现过至少 {min} 次；线越粗，次数越多。",
+      tipCount: "篇",
+      table: ["标签", "标签", "同时出现的篇数", "是碰巧的几倍"],
+      cardHero: "标签关系网", cardLine: "我的书架上，「{a}」和「{b}」最常一起出现，有 {n} 篇",
+    },
+
+    // ───────── 阅读偏好 · 作者和高分文 ─────────
+    lists: {
+      authors: "一读再读的作者", authorBooks: "{n} 篇", authorAvg: " · 平均 {avg}★",
+      top: "打分最高的文",
+    },
+
+    // ───────── 待看：一个大数字（想看篇数），然后是书架 ─────────
+    backlog: {
+      lead: "篇还在「想看」里等你。",
+      oldest: "等得最久的是《{title}》，在 {date}加入书架。",
+      // 下面几组都分四种情况：recent = 按最近 12 个月算；past = 书架停了，按停下来之前的 12 个月算；
+      // average = 那 12 个月读完的太少，按平均速度算；none = 记录太少，不估算
+      years: "{n} 年", months: "{n} 个月",
+      bodies: {
+        recent: "最近 12 个月，你把 {n} 篇标成了看过。",
+        past: "停下来之前的 12 个月，你把 {n} 篇标成了看过。",
+        average: "从 {from} 到 {to} 年，你平均每年把 {pace} 篇标成看过。",
+      },
+      // 想看不到 10 篇时，这一章只有一屏
+      smallBody: "你几乎不囤文。", smallCard: "都看过了，只剩 {want} 篇想看",
+      cardHero: "{n} 篇",
+      cardLines: { recent: "还在等我。照现在的速度，要读 {time}", past: "还在等我。照当时的速度，要读 {time}", average: "还在等我。照平均速度，要读 {time}", none: "还在等我。不急，慢慢来" },
+    },
+
+    // ───────── 弃文：一个大数字（抛弃篇数），然后是按原因堆起来的书 ─────────
+    // 抛弃不到 5 篇时，整章不出现；写了原因的不到 5 篇时，只有大数字
+    dropped: {
+      lead: "篇，你没有读完。",
+      titleOne: "最常劝退你的是「{a}」", titleTwo: "最常劝退你的是「{a}」和「{b}」", titleMany: "劝退你的原因很分散",
+      body: "{known} 篇能看出原因。点一本书，看你当时是怎么说的。",
+      reasons: { people: "人设", prose: "文笔", plot: "剧情", pace: "节奏", line: "踩雷", bored: "没意思", other: "未归类" },   // 「未归类」只出现在数据表里
+      table: ["原因", "作品", "你写的"],
+      cardHero: "弃了 {n} 篇", cardOne: "最常劝退我的是「{a}」", cardTwo: "最常劝退我的是「{a}」和「{b}」", cardMany: "劝退我的原因很分散",
+    },
+
+    // ───────── 读者画像 ─────────
+    persona: {
+      lead: "你是",
+      // 称号 = 一个形容 + 一个身份，各取最突出的一项
+      adjectives: { quiet: "不爱打分的", kind: "心软的", strict: "严格的", stingy: "吝啬满分的", generous: "五星大方的", passionate: "爱憎分明的", even: "一碗水端平的", fair: "公允的" },
+      nouns: { hoarder: "囤书家", dropper: "弃文快刀手", finisher: "善始善终派", loyal: "专一派", omnivore: "杂食家", critic: "评论家", reader: "读者" },
+      // 称号的理由，两句连起来：「和其他书架比，平均打分偏低（2.8★），想看占得多（65%）。」
+      why: "和其他书架比，{a}，{b}",
+      whyAdjective: {
+        quiet: "打过分的文很少（{rated} 篇）", kind: "平均打分偏高（{v}★）", strict: "平均打分偏低（{v}★）",
+        stingy: "五星给得少（{rated} 篇里有 {five} 篇）", generous: "五星给得多（{rated} 篇里有 {five} 篇）",
+        passionate: "打分起伏大（±{v}★）", even: "打分起伏小（±{v}★）", fair: "打分不高不低（平均 {v}★）",
+      },
+      whyNoun: {
+        hoarder: "想看占得多（{v}）", dropper: "抛弃得多（弃文率 {v}）", finisher: "抛弃得少（弃文率 {v}）", loyal: "头号标签很集中（占 {v}）",
+        omnivore: "标签很分散（头号标签只占 {v}）", critic: "评论写得勤（{v} 写了评论）", reader: "其他习惯没有特别突出的",
+      },
+      histTitle: "你最常给 {star} 星", histLabel: "{star} 星", histTable: ["星级", "篇数"], histCount: "篇",
+      traitsTitle: "你的读者画像",
+      // 每一行：左端、右端
+      traits: {
+        rating: ["严格", "宽厚"], spread: ["平稳", "爱憎分明"], drop: ["坚持读完", "说弃就弃"],
+        range: ["专一", "杂食"], hoard: ["随看随清", "先囤再说"],
+      },
+    },
+
+    // ───────── 每章结尾的分享卡片 ─────────
+    share: {
+      title: "分享这张图", button: "保存这张卡片", hint: "手机上也可以长按图片保存。",
+      withTags: "卡片上有你最常用的 {n} 个标签，没有书名和作者。发出去之前，先看一眼有没有不想公开的标签。",
+      withLinked: "卡片上有你常用的标签，没有书名和作者。发出去之前，先看一眼有没有不想公开的标签。",   // 标签关系网的卡片
+      cardTop: "我的扫文回顾", cardFoot: "扫文小院书架 · {date}",
+    },
+
+    // ───────── 一键生成长图（在页面最后）─────────
+    long: {
+      button: "一键生成长图", busy: "正在生成……", failed: "没有生成出来，请再点一次。",
+      contains: "整份回顾拼成一张图。图上有你的标签、常读的作者和打分最高的文，没有评论。发出去之前，先看一眼有没有不想公开的内容。",
+    },
+
+    // ───────── 页面最后 ─────────
+    end: {
+      title: "看完了", body: "以后重新导出了记录，可以在这里换成新的文件。", button: "换一个文件",
+      sheet: "另存表格版",
+      sheetNote: "想用 Excel 或 WPS 看记录，请用这一份：书名或评论如果以 = 之类的符号开头，前面会加一个 ' 号，免得被表格软件当成公式运行。原来的 CSV 是原始数据备份。",
+    },
+
+    // ───────── 几处通用的小字 ─────────
+    common: { showTable: "查看数据表", date: "{y}年{m}月{d}日", month: "{y}年{m}月", monthAxis: "{m}月" },
+  };
+
+  /** Look up "group.key" and fill its {placeholders}. */
+  function t(path, vars = {}) {
+    const v = path.split(".").reduce((o, k) => (o === undefined ? o : o[k]), TEXT);
+    if (v === undefined) throw new Error(`text.js 里没有 ${path}`);
+    return typeof v === "string" ? v.replace(/\{(\w+)\}/g, (all, k) => (k in vars ? String(vars[k]) : all)) : v;
+  }
+
+  const api = { TEXT, t };
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  else root.SaowenText = api;
+})(typeof window !== "undefined" ? window : globalThis);
+</script>
+<script>/* Saowen Wrapped – shared code for the exporter and the dashboard.
+ * Runs in the browser (window.SaowenCore) and in Node (module.exports) for tests. No network here. */
+(function (root) {
+  "use strict";
+
+  const STATUSES = { want: "想看", ing: "在看", have: "看过", keep: "搁置", drop: "抛弃" };
+  const STATUS_ORDER = ["想看", "在看", "看过", "搁置", "抛弃"];
+  const FIELDS = ["status", "title", "author", "rating", "rating_stars", "tags", "comment",
+    "comment_cut_off", "date", "date_raw", "novel_id"];
+  const WEEKDAYS = { 一: 1, 二: 2, 三: 3, 四: 4, 五: 5, 六: 6, 日: 0, 天: 0 };
+
+  // ---------- dates: same rules as site_dates.py; `now` is a Date holding Shanghai wall-clock time ----------
+  const pad = (n) => String(n).padStart(2, "0");
+  const fmt = (d, hm) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${hm}`;
+  const addDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+  const validDate = (y, m, d) => {
+    const x = new Date(y, m - 1, d);
+    return x.getFullYear() === y && x.getMonth() === m - 1 && x.getDate() === d ? x : null;
+  };
+
+  /** Current time in Asia/Shanghai as a Date whose local fields are Shanghai's wall clock. */
+  function shanghaiNow() {
+    const p = Object.fromEntries(new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Asia/Shanghai", year: "numeric", month: "2-digit", day: "2-digit",
+      hour: "2-digit", minute: "2-digit", hourCycle: "h23",
+    }).formatToParts(new Date()).map((x) => [x.type, x.value]));
+    return new Date(+p.year, +p.month - 1, +p.day, +p.hour, +p.minute);
+  }
+
+  function parseDate(raw, now) {
+    raw = (raw || "").trim();
+    const nowHm = `${pad(now.getHours())}:${pad(now.getMinutes())}`;
+    if (raw.startsWith("刚刚")) return fmt(now, nowHm);
+    let m = raw.match(/^(\d+)\s*(秒|分钟|小时)前/);
+    if (m) {
+      const ms = { 秒: 1e3, 分钟: 6e4, 小时: 36e5 }[m[2]] * +m[1];
+      const t = new Date(now.getTime() - ms);
+      return fmt(t, `${pad(t.getHours())}:${pad(t.getMinutes())}`);
+    }
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    m = raw.match(/(\d{1,2}):(\d{2})/);
+    const hm = m ? `${pad(+m[1])}:${m[2]}` : "00:00";
+    let day = null;
+    if (raw.startsWith("今天")) day = today;
+    else if (raw.startsWith("昨天")) day = addDays(today, -1);
+    else if (raw.startsWith("前天")) day = addDays(today, -2);
+    else if ((m = raw.match(/^(?:星期|周)([一二三四五六日天])/))) {
+      // within the past week; today's own weekday would show as 今天, so it means 7 days ago
+      const back = ((today.getDay() - WEEKDAYS[m[1]]) % 7 + 7) % 7 || 7;
+      day = addDays(today, -back);
+    } else if ((m = raw.match(/^(\d{4})(?:年|-)(\d{1,2})(?:月|-)(\d{1,2})/))) day = validDate(+m[1], +m[2], +m[3]);
+    else if ((m = raw.match(/^(\d{1,2})月(\d{1,2})日/))) {
+      // no year: the current year unless that is in the future or doesn't exist (2月29日)
+      for (let y = today.getFullYear(); y > today.getFullYear() - 9 && !day; y--) {
+        const d = validDate(y, +m[1], +m[2]);
+        if (d && d <= today) day = d;
+      }
+    }
+    return day ? fmt(day, hm) : "";
+  }
+
+  // ---------- shelf pages ----------
+  function parseRating(stars) {
+    if (!stars) return "";
+    return (stars.match(/★/g) || []).length + 0.5 * (stars.match(/☆/g) || []).length;
+  }
+
+  const text = (el) => (el ? el.textContent.trim() : "");
+  const CUT_OFF = /…*\s*（查看全文[^）]*）$/;
+
+  // A long comment is cut short on list pages and links to its own page, which holds the whole text.
+  const REVIEW = /^\/readstatuses\/view\/[0-9a-f-]+$/i;
+
+  /** Parse one shelf list page (a Document). Returns { rows, next } where next is a path or null.
+   *  A row whose comment was cut short also carries `review`, the path of the whole comment; it is not written to the CSV. */
+  function parseShelfPage(doc, statusKey, now) {
+    const rows = [];
+    for (const item of doc.querySelectorAll("li.item")) {
+      const link = item.querySelector("a.novellink");
+      if (!link) throw new Error("页面结构和预期不同：有条目没有作品链接");
+      const stars = text(item.querySelector(".ratestar"));
+      const raw = text(item.querySelector(".timestamp"));
+      const comment = [...item.querySelectorAll("p")].map((p) => p.textContent.trim()).join("\n").trim();
+      rows.push({
+        status: STATUSES[statusKey], title: text(link).replace(/^《|》$/g, ""),
+        author: text(item.querySelector("a.authorlink")), rating: parseRating(stars), rating_stars: stars,
+        tags: [...item.querySelectorAll(".tags .tag")].map(text).join("|"), comment,
+        comment_cut_off: CUT_OFF.test(comment) ? 1 : 0, date: parseDate(raw, now), date_raw: raw,
+        novel_id: link.getAttribute("novel_id") || "",
+      });
+      const row = rows[rows.length - 1];
+      if (row.comment_cut_off) row.review = [...item.querySelectorAll("a[href]")].map((a) => a.getAttribute("href")).find((h) => REVIEW.test(h)) || "";
+    }
+    const nxt = doc.querySelector(".next a[href]"), href = nxt && nxt.getAttribute("href").trim();
+    return { rows, next: href && href[0] !== "#" ? href : null };   // a bare "#" goes nowhere: the last page's switched-off button
+  }
+
+  /** The whole text of a comment from its own page (a Document), or "" if the page holds none.
+   *  Later additions are headed "===== 2022-04-11 13:00 =====" there and "2022-04-11 更新评论" on list pages; keep the list form. */
+  function parseReview(doc) {
+    const box = doc.querySelector("#review-content");
+    if (!box) return "";
+    for (const br of box.querySelectorAll("br")) br.replaceWith("\n");
+    return [...box.querySelectorAll("p")].map((p) => p.textContent.trim()).filter(Boolean).join("\n")
+      .replace(/^[ \t]*=====\s*(\d{4}-\d{2}-\d{2})\s+\d{1,2}:\d{2}\s*=====[ \t]*$/gm, "$1 更新评论");
+  }
+
+  /** The logged-in user's own id, from their home page (/users/), which links to /users/<id>/want. */
+  function ownUserId(doc) {
+    for (const a of doc.querySelectorAll("a[href]")) {
+      const m = a.getAttribute("href").match(/^\/users\/(\d+)\/want$/);
+      if (m) return m[1];
+    }
+    return null;
+  }
+
+  // ---------- CSV ----------
+  function toCSV(rows, fields = FIELDS) {
+    const cell = (v) => {
+      const s = v === undefined || v === null ? "" : String(v);
+      return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+    };
+    return "\ufeff" + [fields.join(","), ...rows.map((r) => fields.map((f) => cell(r[f])).join(","))].join("\r\n") + "\r\n";
+  }
+
+  /** A copy for reading in a spreadsheet. toCSV() keeps every word as it was, so a title like =1+1 would run there as a formula;
+   *  here such a cell starts with an apostrophe, which makes it text. Spaces and invisible characters in front do not hide it,
+   *  and full-width ＝＋－＠ count too. Plain numbers stay numbers. Not a backup: the apostrophes are extra characters. */
+  const FORMULA = /^[\s\p{Cc}\p{Cf}]*[=+\-@＝＋－＠]|^[\t\r\n]/u, NUMBER = /^[+-]?\d+(\.\d+)?$/;
+  function toSheetCSV(rows, fields = FIELDS) {
+    const cell = (v) => {
+      const s = v === undefined || v === null ? "" : String(v);
+      return `"${(FORMULA.test(s) && !NUMBER.test(s) ? "'" + s : s).replace(/"/g, '""')}"`;
+    };
+    return "\ufeff" + [fields, ...rows.map((r) => fields.map((f) => r[f]))].map((r) => r.map(cell).join(",")).join("\r\n") + "\r\n";
+  }
+
+  /** Read a CSV. `header` is its column names in this tool's terms, `torn` how many rows have more cells than columns
+   *  (they are left out: their values sit under the wrong names), `open` whether the file ends inside a quoted cell, as a cut-off file does. */
+  function readCSV(textIn) {
+    const s = textIn.replace(/^\ufeff/, "");
+    const out = [];
+    let row = [], cell = "", quoted = false;
+    for (let i = 0; i < s.length; i++) {
+      const ch = s[i];
+      if (quoted) {
+        if (ch === '"' && s[i + 1] === '"') { cell += '"'; i++; }
+        else if (ch === '"') quoted = false;
+        else cell += ch;
+      } else if (ch === '"') quoted = true;
+      else if (ch === ",") { row.push(cell); cell = ""; }
+      else if (ch === "\n" || ch === "\r") {
+        if (ch === "\r" && s[i + 1] === "\n") i++;
+        row.push(cell); out.push(row); row = []; cell = "";
+      } else cell += ch;
+    }
+    if (cell || row.length) { row.push(cell); out.push(row); }
+    const all = out.filter((r) => r.some((c) => c.trim()));
+    if (!all.length) return { header: [], rows: [], torn: 0, open: quoted };
+    const header = all[0].map((h) => HEADER_ALIASES.get(h.trim()) || h.trim());
+    const whole = all.slice(1).filter((r) => !r.slice(header.length).some((c) => c.trim()));
+    return { header, rows: whole.map((r) => Object.fromEntries(header.map((h, k) => [h, (r[k] || "").trim()]))), torn: all.length - 1 - whole.length, open: quoted };
+  }
+  const parseCSV = (textIn) => readCSV(textIn).rows;
+
+  // Columns of this tool's export, plus guesses for the site's old export (not confirmed: no sample).
+  const HEADER_ALIASES = new Map(Object.entries({ 状态: "status", 标题: "title", 作品: "title", 书名: "title", 作者: "author", 评分: "rating_stars",
+    标签: "tags", 评论: "comment", 时间: "date_raw", 日期: "date_raw" }));
+
+  // What the charts will draw. A file can hold anything, so a value outside these is treated as not given; the file itself is never changed.
+  const FIRST_YEAR = 2000, MAX_TAGS = 60;
+  /** "2026-12-17 07:44", or the same after a spreadsheet has saved it as 2026/12/17 7:44. "" if it is no real day from 2000 to this year. */
+  function cleanDate(raw, now) {
+    const m = String(raw).match(/^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})(?:[ T]+(\d{1,2}):(\d{2})(?::\d{2})?)?$/);
+    const day = m && validDate(+m[1], +m[2], +m[3]);
+    if (!day || +m[1] < FIRST_YEAR || +m[1] > now.getFullYear()) return "";
+    return fmt(day, m[4] && +m[4] < 24 && +m[5] < 60 ? `${pad(+m[4])}:${m[5]}` : "00:00");
+  }
+  /** Text fit to draw: no control characters or broken emoji, which an SVG picture cannot hold, and no endless line. */
+  const clean = (s, max) => {
+    const t = (s || "").replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\ufffe\uffff\p{Cs}]/gu, "");
+    return t.length > max ? [...t.slice(0, max)].slice(0, -1).join("") + "…" : t;
+  };
+
+  /** Normalise rows from any supported CSV: numeric rating, parsed date, known status.
+   *  `report`, if given, is filled with how many rows were left out and how many values could not be used. */
+  function normalise(rows, now, report = {}) {
+    Object.assign(report, { status: 0, title: 0, date: 0, rating: 0 });
+    return rows.filter((r) => {
+      const why = !STATUS_ORDER.includes(r.status) ? "status" : !r.title ? "title" : "";
+      if (why) report[why]++;
+      return !why;
+    }).map((r) => {
+      const given = r.rating !== undefined && r.rating !== "" ? +r.rating : parseRating(r.rating_stars || "");
+      const rating = given !== "" && given > 0 && given <= 5 ? given : null;     // 0 is a book with no stars, not a bad one
+      if (rating === null && given !== "" && given !== 0) report.rating++;
+      const date = cleanDate(r.date || "", now) || cleanDate(parseDate(r.date_raw || "", now), now);
+      if (!date && (r.date || r.date_raw)) report.date++;
+      return { ...r, title: clean(r.title, 200), author: clean(r.author, 100), comment: clean(r.comment, 50000), rating, date, year: date ? +date.slice(0, 4) : null,
+        tagList: (r.tags || "").split(/[|,，]/, MAX_TAGS).map((t) => clean(t.trim(), 60)).filter(Boolean) };
+    });
+  }
+
+  // ---------- statistics ----------
+  const mean = (a) => (a.length ? a.reduce((x, y) => x + y, 0) / a.length : null);
+  const countBy = (items, key) => {
+    const m = new Map();
+    for (const it of items) for (const k of [].concat(key(it))) if (k) m.set(k, (m.get(k) || 0) + 1);
+    return [...m.entries()].sort((a, b) => b[1] - a[1] || String(a[0]).localeCompare(String(b[0])));
+  };
+  // the cut-off mark is only ever at the very end, and looking for it there alone keeps a long comment quick
+  const commentLength = (c = "") => (c.slice(0, -200) + c.slice(-200).replace(CUT_OFF, "")).replace(/\s/g, "").length;
+
+  /** Everything the dashboard shows. 想看 is intent: it never counts towards ratings or verdicts. */
+  function stats(rows, now, minYearEntries = 30) {
+    const byStatus = Object.fromEntries(STATUS_ORDER.map((s) => [s, rows.filter((r) => r.status === s).length]));
+    const read = rows.filter((r) => r.status !== "想看");
+    const rated = read.filter((r) => r.rating !== null);
+    const ratings = rated.map((r) => r.rating);
+    const avg = mean(ratings);
+    const sd = ratings.length > 1 ? Math.sqrt(mean(ratings.map((x) => (x - avg) ** 2))) : null;
+    const finishedOrDropped = byStatus["看过"] + byStatus["抛弃"];
+    const histogram = [0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5].map((v) => [v, ratings.filter((x) => x === v).length]);
+
+    const authors = countBy(read, (r) => r.author).slice(0, 10).map(([name, n]) => {
+      const rs = rated.filter((r) => r.author === name).map((r) => r.rating);
+      return { name, books: n, avg: mean(rs) };
+    });
+    const tags = countBy(rows, (r) => r.tagList).slice(0, 20);
+
+    const dated = rows.filter((r) => r.year);
+    const years = countBy(dated, (r) => String(r.year)).sort((a, b) => a[0] - b[0]);
+    const busyDays = countBy(dated, (r) => r.date.slice(0, 10)).filter(([, n]) => n >= 20);
+    const bulkShare = dated.length ? busyDays.reduce((s, [, n]) => s + n, 0) / dated.length : 0;
+
+    // early vs recent tags: oldest third vs newest third of dated, tagged entries
+    const tagged = dated.filter((r) => r.tagList.length).sort((a, b) => a.date.localeCompare(b.date));
+    const third = Math.floor(tagged.length / 3);
+    const shift = third >= 10 ? {
+      early: countBy(tagged.slice(0, third), (r) => r.tagList).slice(0, 5),
+      recent: countBy(tagged.slice(-third), (r) => r.tagList).slice(0, 5),
+      from: tagged[0].date.slice(0, 4), to: tagged[tagged.length - 1].date.slice(0, 4),
+    } : null;
+
+    const thisYear = now.getFullYear();
+    const yearRows = rows.filter((r) => r.year === thisYear);
+    const year = yearRows.length >= minYearEntries ? {
+      year: thisYear, entries: yearRows.length,
+      byStatus: Object.fromEntries(STATUS_ORDER.map((s) => [s, yearRows.filter((r) => r.status === s).length])),
+      avg: mean(yearRows.filter((r) => r.status !== "想看" && r.rating !== null).map((r) => r.rating)),
+      tags: countBy(yearRows, (r) => r.tagList).slice(0, 5),
+      best: yearRows.filter((r) => r.status !== "想看" && r.rating !== null).sort((a, b) => b.rating - a.rating)[0] || null,
+    } : { year: thisYear, entries: yearRows.length, tooFew: true };
+
+    const commented = read.filter((r) => commentLength(r.comment) > 0);
+    const longest = commented.slice().sort((a, b) => commentLength(b.comment) - commentLength(a.comment))[0] || null;
+    // equal ratings: the longest comment first, then the most recent
+    const top = rated.slice().sort((a, b) => b.rating - a.rating || commentLength(b.comment) - commentLength(a.comment) || (b.date || "").localeCompare(a.date || "")).slice(0, 10);
+
+    return {
+      total: rows.length, byStatus, read: read.length, rated: rated.length,
+      ratedShare: read.length ? rated.length / read.length : null, avg, sd, histogram,
+      mostGiven: histogram.slice().sort((a, b) => b[1] - a[1])[0],
+      dropRate: finishedOrDropped ? byStatus["抛弃"] / finishedOrDropped : null,
+      authors, tags, years, bulkShare, shift, year, top,
+      commented: commented.length, longest: longest && { title: longest.title, chars: commentLength(longest.comment) },
+      first: dated.length ? dated.reduce((a, r) => (r.date < a ? r.date : a), dated[0].date) : null,
+      undated: rows.length - dated.length,
+    };
+  }
+
+  /** A friendly description of rating habits. */
+  function raterType(s) {
+    if (s.avg === null) return "不太打分的人";
+    if (s.avg >= 4) return "温柔的夸夸型读者";
+    if (s.avg <= 2.75) return "严格的挑剔型读者";
+    return s.sd !== null && s.sd >= 1 ? "爱憎分明的读者" : "公允的中庸型读者";
+  }
+
+  const api = { STATUSES, STATUS_ORDER, FIELDS, REVIEW, shanghaiNow, parseDate, parseRating, parseShelfPage, parseReview, ownUserId,
+    toCSV, toSheetCSV, readCSV, parseCSV, normalise, stats, raterType, commentLength };
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  else root.SaowenCore = api;
+})(typeof window !== "undefined" ? window : globalThis);
+</script>
+<script>/* Saowen Wrapped – numbers behind the four story chapters. Dashboard only: the bookmarklet does not
+ * include this file. Pure functions over rows from SaowenCore.normalise(); no DOM, no network. */
+(function (root) {
+  "use strict";
+
+  const PAIR_MIN = 3, PAIR_LINKS = 3;   // network: books two tags must share; strongest links kept per tag
+  const BULK = 20;            // entries touched in one day that read as tidying, not reading
+  const THIN_YEAR = 20;       // tagged books below which a year is labelled a small sample
+  const STOPPED = 365;        // days without a change after which the shelf reads as finished with
+  const NEW_SHELF = 60;       // days since the first change under which months are too coarse and the timeline goes by day
+  const LONG_WAIT = 30;       // days an 想看 has waited before a new shelf calls it the longest wait
+  const SMALL_BACKLOG = 10;   // fewer 想看 than this gets the short version of the chapter
+  const PACE_MIN = 5;         // finished books a 12-month pace needs before it can carry a forecast
+  const DAY = 864e5;
+  const pad = (n) => String(n).padStart(2, "0");
+  const mean = (a) => (a.length ? a.reduce((x, y) => x + y, 0) / a.length : null);
+  const clamp = (x) => Math.max(0, Math.min(1, x));
+  const tally = (list) => {
+    const m = new Map();
+    for (const k of list) if (k) m.set(k, (m.get(k) || 0) + 1);
+    return [...m.entries()].sort((a, b) => b[1] - a[1] || String(a[0]).localeCompare(String(b[0])));
+  };
+  // Tags that judge a book instead of describing it. They stay out of every taste chart.
+  const VERDICT = new RegExp([
+    "文笔", "^(剧情|情节|设定|人设|故事|结局|感情(线|戏)?|节奏|细节)(很|太|不)?(赞|棒|好|弱|差|烂|水|崩|少|拖|拖沓|一般|平淡|不错|有趣|新奇|讨喜|抓人|缜密)",
+    "(好看|难看|看不|看得|看哭|看过忘|看完|越看|忘了|重扫|重看|再看|二刷|强推|推荐|弃文|文荒|可惜|失望|开心|生气|不错|无感|神作|废文|好文|神文|神仙文|戳萌点)",
+    "^(脑洞(清奇|大|奇大)|神脑洞|带感|惊艳|经典|震撼|感动|感人|动人|细腻|感情细腻|流畅|流畅自然|严谨|成熟|有趣|写法有趣|好车|心头好|意难平|意犹未尽|怅然|怅然若失|配角出彩|智商在线)$",
+    "^(无聊|平淡|寡淡|淡而无味|无趣|一般|鸡肋|注水|水|拖沓|啰嗦|晦涩|流水账|大纲|大纲文|(无脑)?小白文|烂|烂尾|虎头蛇尾|戛然而止|翻译腔|生硬|牵强|浮夸|混乱|乱七八糟|不知所云|莫名其妙|用力过猛|降智)$",
+    "^(尴尬|尬|尬苏|雷|天雷|天雷滚滚|爽雷|矫情|油腻|幼稚|恶心|憋屈|心累|装逼|无病呻吟|为虐而虐|逻辑死|无逻辑|逻辑混乱|神逻辑|笔力不(足|够)|三观.+|无三观|ooc|fw|指路fw)$",
+    "^[a-f][+-]?$", "[★☆]", "^(\\d\\.\\d+|\\d{1,2}(分|星))$"].join("|"), "i");
+  const isVerdict = (tag) => !/[攻受]$/.test(tag) && VERDICT.test(tag);
+  const storyTags = (r) => [...new Set(r.tagList)].filter((t) => !isVerdict(t));
+  const isRead = (r) => r.status !== "想看";   // 想看 is intent, everything else was at least opened
+
+  /** Monday-first week column and weekday row for a date inside its own calendar year. Columns count
+   *  from 1 January, so late December never wraps round into week 1 as ISO week numbers do. */
+  function yearCell(y, m, d) {
+    const first = (new Date(Date.UTC(y, 0, 1)).getUTCDay() + 6) % 7;
+    const doy = Math.round((Date.UTC(y, m - 1, d) - Date.UTC(y, 0, 1)) / DAY);
+    return { col: Math.floor((doy + first) / 7), row: (doy + first) % 7 };
+  }
+
+  const dayKey = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  const utc = (k) => Date.parse(k + "T00:00:00Z");
+  const datedRows = (rows, now) => rows.filter((r) => r.date && r.year <= now.getFullYear());
+
+  const daysSince = (k, now) => (utc(dayKey(now)) - utc(k)) / DAY;
+
+  /** First and last change, whether the shelf has been left alone for a year, and whether it has only just begun. */
+  function span(rows, now) {
+    const keys = datedRows(rows, now).map((r) => r.date.slice(0, 10)).sort();
+    if (!keys.length) return null;
+    const first = keys[0], last = keys[keys.length - 1];
+    return { first, last, days: (utc(last) - utc(first)) / DAY, stopped: daysSince(last, now) > STOPPED, fresh: daysSince(first, now) < NEW_SHELF };
+  }
+
+  function daily(byDay, first, today) {
+    const out = [], sum = { read: 0, want: 0, drop: 0 };
+    for (let t = utc(first) - DAY; t <= utc(today); t += DAY) {
+      const key = new Date(t).toISOString().slice(0, 10), by = (byDay.get(key) || { by: {} }).by;
+      const addedRead = by["看过"] || 0, addedWant = by["想看"] || 0, addedDrop = by["抛弃"] || 0;
+      sum.read += addedRead; sum.want += addedWant; sum.drop += addedDrop;
+      out.push({ key, ...sum, addedRead, addedWant, addedDrop });
+    }
+    return out;
+  }
+
+  function time(rows, now) {
+    const dated = datedRows(rows, now), life = span(rows, now);
+    if (dated.length < 10) return null;
+    const byDay = new Map(), byMonth = new Map();
+    for (const r of dated) {
+      const k = r.date.slice(0, 10), mk = k.slice(0, 7);
+      for (const [map, key] of [[byDay, k], [byMonth, mk]]) {
+        if (!map.has(key)) map.set(key, { key, n: 0, by: {} });
+        const e = map.get(key);
+        e.n++; e.by[r.status] = (e.by[r.status] || 0) + 1;
+      }
+    }
+    const days = [...byDay.values()].sort((a, b) => a.key.localeCompare(b.key)).map((d) => {
+      const [y, m, dd] = d.key.split("-").map(Number);
+      return { ...d, year: y, bulk: d.n >= BULK, ...yearCell(y, m, dd) };
+    });
+    // One strip per year with changes; a run of blank years folds into a single entry.
+    const active = [...new Set(days.map((d) => d.year))], strips = [];
+    active.forEach((year, i) => {
+      if (i && year - active[i - 1] > 1) strips.push({ from: active[i - 1] + 1, to: year - 1 });
+      strips.push({ year });
+    });
+    // Running totals at each month's end, up to today or to where a stopped shelf ends, using every entry's CURRENT status and last-modified date.
+    // A new shelf goes day by day instead, from an empty shelf the day before its first change.
+    const growth = life.fresh ? daily(byDay, life.first, dayKey(now)) : [];
+    let [y, m] = days[0].key.split("-").map(Number), read = 0, want = 0, drop = 0;
+    const until = (life.stopped ? life.last : dayKey(now)).slice(0, 7);
+    while (!life.fresh && `${y}-${pad(m)}` <= until) {
+      const e = byMonth.get(`${y}-${pad(m)}`) || { n: 0, by: {} };
+      read += e.by["看过"] || 0; want += e.by["想看"] || 0; drop += e.by["抛弃"] || 0;
+      growth.push({ key: `${y}-${pad(m)}`, year: y, month: m, read, want, drop, addedRead: e.by["看过"] || 0, addedWant: e.by["想看"] || 0, addedDrop: e.by["抛弃"] || 0 });
+      if (++m > 12) { m = 1; y++; }
+    }
+    const months = [...byMonth.values()].sort((a, b) => a.key.localeCompare(b.key));
+    return {
+      days, months, growth, daily: life.fresh, activeDays: days.length, entries: dated.length, undated: rows.length - dated.length,
+      others: dated.filter((r) => r.status === "在看" || r.status === "搁置").length,      // on the shelf but not drawn as a line
+      strips, last: life.last, stopped: life.stopped, until: life.stopped ? life.last : dayKey(now),
+      busiest: months.slice().sort((a, b) => b.n - a.n)[0],
+    };
+  }
+
+  function taste(rows) {
+    const read = rows.filter(isRead), tagged = read.filter((r) => storyTags(r).length);
+    const rated = read.filter((r) => r.rating !== null), avg = mean(rated.map((r) => r.rating));
+    const marks = new Map();        // tag -> the ratings of the books that carry it
+    for (const r of rated) for (const t of new Set(r.tagList)) { if (!marks.has(t)) marks.set(t, []); marks.get(t).push(r.rating); }
+    const tags = tally(tagged.flatMap(storyTags)).map(([name, n]) => {
+      const rs = marks.get(name) || [], a = mean(rs);
+      // small samples say nothing about liking a tag, so they stay neutral
+      const lean = rs.length < 5 || avg === null ? 0 : a - avg >= 0.15 ? 1 : a - avg <= -0.15 ? -1 : 0;
+      return { name, n, avg: a, rated: rs.length, lean };
+    });
+    // Best-liked tag: pull each average toward the overall mean so a lucky handful cannot win.
+    const K = 20, liked = tags.filter((t) => t.rated >= 10 && t.lean > 0)
+      .map((t) => ({ ...t, score: (t.avg * t.rated + avg * K) / (t.rated + K) })).sort((a, b) => b.score - a.score)[0] || null;
+    const years = [...new Set(tagged.map((r) => r.year).filter(Boolean))].sort().map((year) => {
+      const q = tagged.filter((r) => r.year === year);
+      return { year, books: q.length, thin: q.length < THIN_YEAR,
+        top: tally(q.flatMap(storyTags)).slice(0, 5).map(([name, n]) => ({ name, n, share: n / q.length })) };
+    });
+    // A handful of tagged books cannot speak for a shelf: too few, or a sliver of a long one, and no chart is drawn.
+    const cover = read.length ? tagged.length / read.length : 0;
+    const enough = tags.length >= 5 && tagged.length >= 20 && (cover >= 0.1 || tagged.length >= 100);
+    const drawn = years.filter((x) => x.books >= 5), solid = years.filter((x) => !x.thin);
+    return { tagged: tagged.length, read: read.length, cover, enough, distinct: tags.length, avg, tags, liked,
+      years: enough && solid.length >= 2 ? drawn : [], skipped: years.length - drawn.length, network: enough ? network(tagged, tags) : null };
+  }
+
+  /** Tags linked when they share books more often than chance would put them together. */
+  function network(tagged, tags) {
+    const info = new Map(tags.map((t) => [t.name, t])), pairs = new Map();
+    for (const r of tagged) {
+      const list = storyTags(r).filter((t) => info.get(t).n >= PAIR_MIN).sort();   // a rarer tag cannot share enough books
+      list.forEach((a, i) => list.slice(i + 1).forEach((b) => { const k = JSON.stringify([a, b]); pairs.set(k, (pairs.get(k) || 0) + 1); }));
+    }
+    const all = [...pairs].filter(([, n]) => n >= PAIR_MIN).map(([k, n]) => { const [a, b] = JSON.parse(k); return { a, b, n, lift: (n * tagged.length) / (info.get(a).n * info.get(b).n) }; })
+      .filter((e) => e.lift >= 1.2).sort((p, q) => q.n - p.n || q.lift - p.lift);
+    const used = new Map(), links = all.filter((e) => {   // strongest first; a link stays if either end still has room
+      const x = used.get(e.a) || 0, y = used.get(e.b) || 0;
+      if (x >= PAIR_LINKS && y >= PAIR_LINKS) return false;
+      used.set(e.a, x + 1); used.set(e.b, y + 1); return true;
+    });
+    const nodes = [...used.keys()].map((k) => info.get(k)).sort((p, q) => q.n - p.n);
+    return nodes.length >= 6 && links.length >= 6 ? { nodes, links, all } : null;
+  }
+
+  function backlog(rows, now) {
+    const want = rows.filter((r) => r.status === "想看"), have = rows.filter((r) => r.status === "看过");
+    if (!want.length) return null;
+    // Pace: the last 12 months, or for a stopped shelf the 12 months before it stopped. Too few finished there
+    // and it falls back to the average over the shelf's whole life; too little of that and there is no forecast.
+    const life = span(rows, now), done = datedRows(have, now).map((r) => r.date.slice(0, 10));
+    let basis = "none", pace = null, finished = null;
+    if (life && life.days >= 180) {
+      const end = new Date(utc(life.stopped ? life.last : dayKey(now)));
+      end.setUTCFullYear(end.getUTCFullYear() - 1);
+      const from = end.toISOString().slice(0, 10);
+      finished = done.filter((k) => k > from).length;
+      if (finished >= PACE_MIN) { basis = life.stopped ? "past" : "recent"; pace = finished; }
+      else if (done.length >= 2 * PACE_MIN) { basis = "average"; pace = done.length / Math.max(1, ((life.stopped ? life.days : (utc(dayKey(now)) - utc(life.first)) / DAY)) / 365.25); }
+    }
+    const oldest = want.filter((r) => r.date).sort((a, b) => a.date.localeCompare(b.date))[0] || null;
+    const recent = oldest && life && life.fresh && daysSince(oldest.date.slice(0, 10), now) < LONG_WAIT;   // days old is not a long wait
+    return { want: want.length, have: have.length, small: want.length < SMALL_BACKLOG, basis, pace, finished, years: pace ? want.length / pace : null,
+      from: life && +life.first.slice(0, 4), to: life && +life.last.slice(0, 4), oldest: oldest && !recent && { title: oldest.title, date: oldest.date.slice(0, 10) } };
+  }
+
+  // Why a fic was dropped, read from its comment and tags one clause at a time. Some words are complaints by themselves
+  // (拖沓); others only name a part of the book (剧情) and count when the same clause also says something is wrong with it.
+  // It is a word list, not understanding: the page always shows the reader's own clause next to the reason.
+  const REASONS = {
+    people: { bad: /人设[^，]{0,8}(崩|无感|同质|违和|悬浮)|ooc|玛丽苏|杰克苏|汤姆苏|工具人|攻具人|降智|爹味|圣母|白莲|娘炮|(攻|受)[^，]{0,3}(太|很|好|有点|真)(烦|蠢|弱|渣|作|娘|傻|油|恶心|讨厌|矫情|弱智|脑残)|(讨厌|不喜欢|不爱|不戳)[^，]{0,8}(攻|受(?!不))/i, names: /人设(?!定)|人物|角色|性格|主角/ },
+    prose: { bad: /笔力不|掉书袋|翻译腔|硬拗|小白文|流水账|文青病|矫揉|无病呻吟|尴尬|太尬|好尬|很尬|尬死|语病|病句|(?<!无)错别字|写得?(很|太|真|的)?(烂|差|不行|不好|幼稚)|不会写/, names: /文笔|行文|笔触|文风|遣词|用词|措辞|语言|叙述|叙事|描写|文字|台词|句子|语句/ },
+    plot: { bad: /烂尾|虎头蛇尾|bug|漏洞|悬浮(?!一点)|太假|很假|好假|莫名其妙|违和|一塌糊涂|老套|俗套|不合理|不符合|不真实|太扯|很扯|离谱|(没|无|毫无)[^，]{0,2}逻辑/i, names: /剧情|情节|故事|逻辑|设定|感情线|感情戏|结局|套路/ },
+    pace: { bad: /拖沓|拖拉|太拖|很拖|有点拖|啰嗦|罗嗦|注水(?!塘)|太水|很水|好水|冗长|太长|又臭又长|太慢|裹脚布|磨叽|磨磨|墨迹|仓促|太赶/, names: /节奏|慢热/ },
+    line: { bad: /雷(?!同|厉|声|雨|电|劈)|三观|恶心|膈应|不适(?!应)|接受不|接受无能|绕道|辣眼|反胃|想吐|厌女|歧视|洁癖|出轨|抄袭/ },
+    bored: { bad: /无聊|无感|没意思|没劲|没(什么|啥)意思|看不(下|进)|读不(下|进)|没看(下|进)|乏味|(没|无|失去)[^，]{0,4}兴趣|不感兴趣|提不起|平淡|太平|无趣|没(什么|啥)?感觉|没耐心|不是我的菜|get不|不戳|寡淡|不(怎么)?吸引|(没有?|毫无)吸引|不(怎么)?好看|不合(我)?(胃口|口味)|不想看|不看了|懒得看/i },
+  };
+  const WRONG = /无聊|无感|无趣|平淡|乏味|寡淡|差|烂|糟|崩|弱|废|俗|幼稚|稚嫩|尬|生硬|僵硬|别扭|奇怪|混乱|太乱|违和|莫名|浮夸|单薄|扁平|脸谱|苍白|程式|割裂|矛盾|重复|雷|蠢|傻|讨厌|烦|受不了|受不住|不(行|好|对|通|适应|喜欢|爱|能|讨喜|合|顺|清|够|戳|吸引)|没(有)?(逻辑|张力|意思|意义|吸引|感觉|铺垫)|撑不|缺乏|缺少|毫无|问题|硬伤|失望|可惜|一般|普通|平平|老套|套路|太(多|少|快|慢|水|满|刻意|用力|累|老|土|散|简单|复杂|狗血)|过于|累|油腻|矫情|做作|造作|拗口|辣|槽|劝退|弃|拖|急转直下/;
+  const PRAISE = /没(有|什么|啥)?问题|不错|很好|挺好|蛮好|好看|很棒|优秀|顺畅|流畅|有趣|有意思|有张力|还行|尚可|很喜欢|挺喜欢|带感|可爱|精彩|好评|很赞|出色|惊艳|对我胃口|(文笔|设定|剧情|人设|故事|逻辑)(还|是|也|都)?(可以|好(?!差|烂|雷|尬)|佳|赞|新颖|在线)|无(语病|错别字)|不(弱|差|烂|无聊|拖沓|雷|尬|俗)|不(是|能|会)(说)?不/;
+  const TURNED = /不(太|怎么|是很|算|够)?(好|喜欢|可爱|有趣|流畅|精彩|吸引)|没(有)?意思|可惜|本来|以为|原本|一点都?不/;
+  const DROPPED_MIN = 5;      // dropped fics before the chapter appears, and reasons before the piles do
+
+  function reasonsFor(r) {
+    const said = (r.comment || "").replace(/\d{4}-\d{2}-\d{2}(\s*更新评论)?/g, "，").replace(/文案\s*[：:][\s\S]*?(?=评论\s*[：:]|$)/g, "，");
+    const clauses = said.split(/[，。！？；,.!?;\n…~～]+/).concat(r.tagList.filter(isVerdict)).map((c) => c.trim()).filter(Boolean), found = {};
+    for (const c of clauses) {
+      if (PRAISE.test(c) && !TURNED.test(c)) continue;
+      let blamed = false;             // 没意思 is only for clauses that blame nothing in particular: 人设无感 is about the 人设
+      for (const [id, { bad, names }] of Object.entries(REASONS)) {
+        const m = c.match(bad) || (names && WRONG.test(c) && c.match(names));
+        if (!m || /(不|没|没有|无|毫不|不算)$/.test(c.slice(0, m.index)) || (id === "bored" && blamed)) continue;
+        blamed = true;
+        if (!found[id]) found[id] = c;
+      }
+    }
+    return { found, first: clauses[0] || "" };
+  }
+
+  function dropped(rows) {
+    const out = rows.filter((r) => r.status === "抛弃"), have = rows.filter((r) => r.status === "看过").length;
+    if (out.length < DROPPED_MIN) return null;
+    const piles = Object.fromEntries([...Object.keys(REASONS), "other"].map((id) => [id, []]));
+    let known = 0;
+    out.forEach((r, key) => {
+      const { found, first } = reasonsFor(r), ids = Object.keys(found);
+      if (ids.length) known++;
+      for (const id of ids) piles[id].push({ key, title: r.title, said: found[id] });
+      if (!ids.length && first) piles.other.push({ key, title: r.title, said: first });
+    });
+    const named = Object.entries(piles).filter(([id, b]) => id !== "other" && b.length).sort((a, b) => b[1].length - a[1].length).map(([id, books]) => ({ id, books }));
+    const most = named.length ? named[0].books.length : 0;
+    return { n: out.length, have, known, top: named.filter((p) => p.books.length === most).map((p) => p.id),
+      piles: known >= DROPPED_MIN && named.length >= 2 ? named : [], unsorted: piles.other };
+  }
+
+  /** What 读者画像 compares, each null when there is too little behind it. */
+  function measures(rows, s) {
+    const read = rows.filter(isRead), rated = read.filter((r) => r.rating !== null), tagged = read.filter((r) => storyTags(r).length);
+    const have = s.byStatus["看过"], want = s.byStatus["想看"], five = rated.filter((r) => r.rating === 5).length, can = rated.length >= 20;
+    return {
+      rating: can ? s.avg : null, spread: can ? s.sd : null, five: can ? five / rated.length : null,
+      drop: have + s.byStatus["抛弃"] >= 10 ? s.dropRate : null,
+      range: tagged.length >= 20 ? tally(tagged.flatMap(storyTags))[0][1] / tagged.length : null,
+      hoard: have + want >= 10 ? want / (have + want) : null,
+      talk: read.length >= 10 ? s.commented / read.length : null,
+    };
+  }
+
+  /** The scale for each measure: the 10%, 20% … 90% points of a set of shelves. The lowest and the highest are left out, because each of
+   *  those is one shelf's own figure; the scale ends at LIMITS instead, the furthest any shelf could be. */
+  const REFERENCE = {
+    rating: [2.912, 3.13, 3.264, 3.307, 3.383, 3.435, 3.48, 3.564, 3.681],
+    spread: [0.485, 0.53, 0.617, 0.647, 0.709, 0.763, 0.787, 0.834, 1.082],
+    five: [0, 0, 0.004, 0.01, 0.013, 0.017, 0.025, 0.039, 0.069],
+    drop: [0.025, 0.036, 0.05, 0.067, 0.096, 0.119, 0.188, 0.266, 0.369],
+    range: [0.132, 0.174, 0.242, 0.28, 0.315, 0.347, 0.386, 0.482, 0.586],
+    hoard: [0.028, 0.052, 0.077, 0.098, 0.201, 0.291, 0.385, 0.538, 0.637],
+    talk: [0.361, 0.5, 0.689, 0.79, 0.857, 0.884, 0.936, 0.956, 0.99],
+  };
+  const LIMITS = { rating: [0.5, 5], spread: [0, 2.25], five: [0, 1], drop: [0, 1], range: [0, 1], hoard: [0, 1], talk: [0, 1] };
+
+  /** Where a value falls on that scale, 0 to 1. A tie with several deciles sits in the middle of them. */
+  function place(id, v) {
+    const [least, most] = LIMITS[id], q = [least, ...REFERENCE[id], most], lo = q.findIndex((x) => x >= v), n = q.length - 1;
+    if (lo < 0) return 1;
+    if (q[lo] === v) return (lo + q.lastIndexOf(v)) / 2 / n;
+    return lo === 0 ? 0 : (lo - 1 + (v - q[lo - 1]) / (q[lo] - q[lo - 1])) / n;
+  }
+
+  /** The verdict: one adjective from how you rate, one noun from how you keep your shelf. Each goes to the habit
+   *  that stands furthest from the middle of the scale, and only when it is in an outer quarter. */
+  function persona(rows, s) {
+    const m = measures(rows, s), at = Object.fromEntries(Object.entries(m).filter(([, v]) => v !== null).map(([k, v]) => [k, place(k, v)]));
+    const pick = (list, fallback) => list.map(([id, low, high]) => at[id] === undefined ? null : { name: at[id] < 0.5 ? low : high, far: Math.abs(at[id] - 0.5) })
+      .filter((c) => c && c.name && c.far >= 0.25).sort((a, b) => b.far - a.far)[0]?.name || fallback;
+    const adjective = m.rating === null ? "quiet" : pick([["rating", "strict", "kind"], ["five", "stingy", "generous"], ["spread", "even", "passionate"]], "fair");
+    const noun = pick([["hoard", null, "hoarder"], ["drop", "finisher", "dropper"], ["range", "omnivore", "loyal"], ["talk", null, "critic"]], "reader");
+    const rated = rows.filter((r) => isRead(r) && r.rating !== null), pct = (x) => `${Math.round(x * 100)}%`;
+    const show = { rating: (v) => v.toFixed(1), spread: (v) => v.toFixed(1), drop: pct, range: pct, hoard: pct, talk: pct };
+    const traits = Object.keys(show).filter((id) => m[id] !== null)
+      .map((id) => ({ id, at: id === "range" ? 1 - at[id] : at[id], value: show[id](m[id]) }));   // 专一 is the left end, 杂食 the right
+    return { adjective, noun, five: rated.filter((r) => r.rating === 5).length, rated: rated.length, measures: m, traits };
+  }
+
+  const api = { BULK, THIN_YEAR, PAIR_MIN, PAIR_LINKS, REFERENCE, yearCell, isVerdict, measures, span, time, taste, backlog, reasonsFor, dropped, persona,
+    build: (rows, s, now) => ({ span: span(rows, now), time: time(rows, now), taste: taste(rows), backlog: backlog(rows, now), dropped: dropped(rows), persona: persona(rows, s) }) };
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  else root.SaowenStory = api;
+})(typeof window !== "undefined" ? window : globalThis);
+</script>
+<script>/* Saowen Wrapped – chart drawings. Each function takes a width and returns { svg, pts, near }:
+ * the same SVG goes on the page and, at another width, on the share card. Fills are plain attributes
+ * (not CSS) so a card can be rasterised on its own. Text from the file only ever enters as textContent. */
+(function (root) {
+  "use strict";
+
+  const FONT = '-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif';
+  const { t: say } = window.SaowenText;
+  // Grounds are saowen.net's five blues, one per chapter; under dark text, #049ff1 and #49e are thinned to 40% on white; other steps are lighter or darker cuts of the same hue.
+  // 看过 is always the dark blue and 想看 always the bright one, wherever they appear.
+  const THEME = {
+    intro: { bg: "#9bd9f9", ink: "#021f38", muted: "#05304f", line: "#5fb4e0" },
+    time: { bg: "#e7ffff", ink: "#03294a", muted: "#3d6484", line: "#bcdcea", empty: "#d3ecf6", heat: ["#7cbcf5", "#3d95e6", "#0a68b4", "#04355f"] },
+    taste: { bg: "#04477c", ink: "#ffffff", muted: "#b5d6f2", line: "#2b6fa8", dark: "#021f38", up: "#e7ffff", mid: "#8cc8fa", down: "#4499ee" },
+    backlog: { bg: "#d6e9fc", ink: "#03294a", muted: "#3b5f80", line: "#a3c6e6" },
+    dropped: { bg: "#021f38", ink: "#ffffff", muted: "#b5d6f2", line: "#2f6596", top: "#e7ffff", book: "#8cc8fa", dark: "#021f38" },
+    persona: { bg: "#b4d6f8", ink: "#021f38", muted: "#05304f", line: "#7fb2e4", bar: "#2472c0", hot: "#04477c" },
+  };
+  const READ = "#04477c", DROP = "#021f38", WANT = "#0a84d8";
+
+  const S = (tag, attrs = {}, ...kids) => {
+    const e = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    for (const [k, v] of Object.entries(attrs)) if (v !== undefined && v !== null) e.setAttribute(k, v);
+    for (const k of kids) if (k !== null && k !== undefined) e.append(k);
+    return e;
+  };
+  const T = (x, y, text, attrs = {}) => S("text", { x, y, "font-size": 12, ...attrs }, String(text));
+  const frame = (w, h) => S("svg", { width: w, height: h, viewBox: `0 0 ${w} ${h}`, "font-family": FONT });
+  const ruler = document.createElement("canvas").getContext("2d");
+  const measure = (text, size, weight = 400) => { ruler.font = `${weight} ${size}px ${FONT}`; return ruler.measureText(text).width; };
+  const fit = (text, size, weight, max) => {
+    if (measure(text, size, weight) <= max) return text;
+    const ch = [...text];
+    while (ch.length > 1 && measure(ch.join("") + "…", size, weight) > max) ch.pop();
+    return ch.join("") + "…";
+  };
+  const cnDate = (k) => { const [y, m, d] = k.split("-").map(Number); return say(d ? "common.date" : "common.month", { y, m, d }); };
+  const niceStep = (max, n) => { const raw = max / n, p = 10 ** Math.floor(Math.log10(raw || 1)); return Math.max(1, [1, 2, 5, 10].map((k) => k * p).find((v) => v >= raw)); };
+  const heatStep = (n) => (n >= 7 ? 3 : n >= 4 ? 2 : n >= 2 ? 1 : 0);
+  const HEAT_LABELS = ["1", "2–3", "4–6", "7+"];
+
+  /** Time, view A: one strip per year with changes, one square per day, darker for more changes.
+   *  Blank years fold into one line, and a long history splits into two columns where there is room. */
+  function heatmap(t, full, { font } = {}) {
+    const c = THEME.time, cols = full >= 700 && t.strips.filter((s) => s.year).length > 5 ? 2 : 1, gutter = 40, w = (full - (cols - 1) * gutter) / cols;
+    const fs = font || Math.max(11, 12 * Math.min(Math.max(1, w / 640), 1.7));
+    const p = Math.min(18, w / 54), gap = p > 9 ? 2 : 1, box = p - gap, r = box > 8 ? 2 : 1;
+    const top = fs + 8, tall = (s) => (s.year ? fs + 10 + 7 * p + 16 : fs + 16), total = t.strips.reduce((a, s) => a + tall(s), 0);
+    const spots = []; let col = 0, at = top, low = top;
+    t.strips.forEach((s) => {
+      if (cols === 2 && col === 0 && at - top >= total / 2 - tall(s) * 0.25) { col = 1; at = top; }
+      spots.push({ s, x0: col * (w + gutter), y0: at }); at += tall(s); low = Math.max(low, at);
+    });
+    const h = low + fs + 14, svg = frame(full, h), pts = [], every = 54 * p / 12 > measure("12月", fs) + 10 ? 1 : 54 * p / 6 > measure("12月", fs) + 10 ? 2 : 3;
+    for (let k = 0; k <= col; k++) for (let m = 1; m <= 12; m += every)
+      svg.append(T(k * (w + gutter) + SaowenStory.yearCell(2024, m, 1).col * p, fs, say("common.monthAxis", { m }), { "font-size": fs, fill: c.muted }));
+    spots.forEach(({ s, x0, y0 }, i) => {
+      if (!s.year) { svg.append(T(x0, y0 + fs, say(s.from === s.to ? "heatmap.blankYear" : "heatmap.blankYears", s), { "font-size": fs, fill: c.muted })); return; }
+      const y = s.year, grid = y0 + fs + 10, mine = t.days.filter((d) => d.year === y);
+      svg.append(T(x0, y0 + fs, y, { "font-size": fs * 1.15, "font-weight": 700, fill: c.ink }),
+        T(x0 + 54 * p, y0 + fs, say("heatmap.yearCount", { days: mine.length, n: mine.reduce((a, d) => a + d.n, 0) }), { "font-size": fs, "text-anchor": "end", fill: c.muted }));
+      let path = "";
+      const has = new Set(mine.map((d) => d.key));
+      for (let d = new Date(Date.UTC(y, 0, 1)); d.getUTCFullYear() === y; d = new Date(+d + 864e5)) {
+        const k = d.toISOString().slice(0, 10);
+        if (has.has(k) || k > t.until) continue;
+        const q = SaowenStory.yearCell(y, d.getUTCMonth() + 1, d.getUTCDate());
+        path += `M${(x0 + q.col * p).toFixed(1)} ${(grid + q.row * p).toFixed(1)}h${box.toFixed(1)}v${box.toFixed(1)}h-${box.toFixed(1)}z`;
+      }
+      svg.append(S("path", { d: path, fill: c.empty }));
+      for (const d of mine) {
+        const x = x0 + d.col * p, yy = grid + d.row * p;
+        const cell = S("rect", { x, y: yy, width: box, height: box, rx: r, fill: c.heat[heatStep(d.n)] });
+        cell.setAttribute("class", "pop"); cell.style.setProperty("--d", `${Math.min(i, 8) * 90 + d.col * 14}ms`);
+        svg.append(cell);
+        pts.push({ x: x + box / 2, y: yy + box / 2, r: Math.max(5, p * 0.75), title: cnDate(d.key) + (d.bulk ? say("heatmap.tipBulk") : ""),
+          rows: [[null, d.n, say("heatmap.tipCount")], ...SaowenCore.STATUS_ORDER.filter((k) => d.by[k]).map((k) => [k === "看过" ? READ : k === "想看" ? WANT : null, d.by[k], k])] });
+      }
+    });
+    const ly = h - fs - 2, b = Math.max(11, Math.min(18, box)); let lx = 0;
+    for (const [k, fill] of HEAT_LABELS.map((l, i) => [l, c.heat[i]])) {
+      svg.append(S("rect", { x: lx, y: ly - b / 2, width: b, height: b, rx: 2, fill }));
+      const label = k === "1" ? say("heatmap.legendOne") : k;
+      svg.append(T(lx + b + 5, ly + fs * 0.36, label, { "font-size": fs, fill: c.muted }));
+      lx += b + 5 + measure(label, fs) + (full < 400 ? 9 : 16);
+    }
+    return { svg, pts, near: "xy" };
+  }
+
+  /** Time, view B: the shelf growing, as two running totals on one axis. */
+  function growth(t, w, { height, font } = {}) {
+    const c = THEME.time, g = t.growth, u = Math.max(1, Math.min(1.9, w / 560)), fs = font || 12 * u;
+    const end = g[g.length - 1], L = measure("0000", fs) + 6, R = Math.max(measure(`看过 ${Math.max(1000, end.read, end.want, end.drop)}`, fs * 1.15, 700) + 12 * Math.min(u, 1.4) + 2, 70), top = Math.max(14, fs), bottom = fs + 16;
+    const h = height || Math.max(270, Math.min(440, w * 0.52)), svg = frame(w, h);
+    const max = Math.max(1, end.read, end.want, end.drop), step = niceStep(max, 5), yMax = Math.ceil(max / step) * step;
+    const X = (i) => L + (g.length > 1 ? i / (g.length - 1) : 1) * (w - L - R), Y = (v) => h - bottom - (v / yMax) * (h - top - bottom);
+    for (let v = 0; v <= yMax; v += step) svg.append(S("line", { x1: L, x2: w - R, y1: Y(v), y2: Y(v), stroke: c.line, "stroke-width": 1 }),
+      T(L - 6, Y(v) + fs * 0.35, v, { "font-size": fs, "text-anchor": "end", fill: c.muted }));
+    const jan = t.daily ? [] : g.map((m, i) => [m, i]).filter(([m]) => m.month === 1), every = Math.ceil(jan.length / Math.max(2, Math.floor((w - L - R) / (fs * 4))));
+    jan.forEach(([m, i], k) => { if (k % every === 0) svg.append(S("line", { x1: X(i), x2: X(i), y1: h - bottom, y2: h - bottom + 4, stroke: c.muted }), T(X(i), h - 4, m.year, { "font-size": fs, "text-anchor": "middle", fill: c.muted })); });
+    if (!jan.length) [0, g.length - 1].filter((i, k) => !k || i).forEach((i) => svg.append(T(X(i), h - 4, cnDate(g[i].key), { "font-size": fs, "text-anchor": i ? "end" : "start", fill: c.muted })));
+    const series = [["want", "想看", WANT, "addedWant"], ["read", "看过", READ, "addedRead"], ["drop", "抛弃", DROP, "addedDrop"]].filter(([k]) => k !== "drop" || end.drop);
+    const ends = series.map(([k]) => Y(end[k])), min = fs * 1.5, order = ends.map((_, i) => i).sort((a, b) => ends[a] - ends[b]);
+    order.forEach((i, k) => { if (k) ends[i] = Math.max(ends[i], ends[order[k - 1]] + min); });            // labels never overlap …
+    order.reverse().forEach((i, k) => { ends[i] = Math.min(ends[i], k ? ends[order[k - 1]] - min : Y(0)); });   // … or slip below the axis
+    series.forEach(([k, name, color], n) => {
+      const line = g.map((m, i) => `${i ? "L" : "M"}${X(i).toFixed(1)} ${Y(m[k]).toFixed(1)}`).join("");
+      svg.append(S("path", { d: `${line}L${X(g.length - 1)} ${Y(0)}L${X(0)} ${Y(0)}Z`, fill: color, "fill-opacity": 0.12, class: "fade" }),
+        S("path", { d: line, fill: "none", stroke: color, "stroke-width": 2 * Math.min(u, 1.6), "stroke-linejoin": "round", "stroke-linecap": "round", pathLength: 1, class: "draw" }),
+        S("circle", { cx: X(g.length - 1), cy: Y(end[k]), r: 5 * Math.min(u, 1.5), fill: color, stroke: c.bg, "stroke-width": 2, class: "fade" }),
+        T(X(g.length - 1) + 11 * Math.min(u, 1.4), ends[n] + fs * 0.4, `${name} ${end[k]}`, { "font-size": fs * 1.15, "font-weight": 700, fill: c.ink }));
+    });
+    const pts = g.map((m, i) => ({ x: X(i), y: Y(Math.max(m.read, m.want, m.drop)), line: [top, h - bottom], title: cnDate(m.key),
+      rows: series.map(([k, name, color, added]) => [color, m[k], name + (m[added] ? say(t.daily ? "growth.tipAddedDay" : "growth.tipAdded", { n: m[added] }) : "")]) }));
+    return { svg, pts, near: "x" };
+  }
+
+  const tagRows = (t) => [[null, t.n, say("cloud.tipCount")], [null, t.avg === null ? "—" : t.avg.toFixed(2) + "★", say("cloud.tipAvg", { n: t.rated })]];
+
+  /** The colour key along the bottom of a card. */
+  function cardKey(svg, c, bottom) {
+    let x = 0;
+    for (const [fill, label] of [[c.up, say("cloud.cardAbove")], [c.mid, say("cloud.cardNear")], [c.down, say("cloud.cardBelow")]]) {
+      svg.append(S("rect", { x, y: bottom - 27, width: 22, height: 22, rx: 5, fill }), T(x + 32, bottom - 7, label, { "font-size": 27, fill: c.muted })); x += 72 + measure(label, 27); }
+  }
+
+  /** Taste: word cloud. Size = how often; colour = rated above, near or below your own average. */
+  function cloud(tags, w, full, { limit = 40, maxSize, legend } = {}) {
+    const h = legend ? full - 60 : full;
+    const c = THEME.taste, words = tags.filter((t, i) => t.n >= 2 || i < 12).slice(0, limit);
+    if (!words.length) return null;
+    let placed = [], big = maxSize || Math.min(w / 4.2, h / 2.6, 150);
+    for (let tries = 0; tries < 9; tries++, big *= 0.88) {
+      const small = Math.max(12, big * 0.13), top = Math.sqrt(words[0].n), low = Math.sqrt(words[words.length - 1].n);
+      placed = [];
+      for (const t of words) {
+        const size = top === low ? big * 0.5 : small + ((Math.sqrt(t.n) - low) / (top - low)) * (big - small);
+        const text = fit(t.name, size, 700, w * 0.9), bw = measure(text, size, 700) + size * 0.16 + 6, bh = size * 1.08 + 4;
+        for (let a = 0; a < 420; a += 0.22) {
+          const x = w / 2 + (a * Math.cos(a) * w) / 520 - bw / 2, y = h / 2 + (a * Math.sin(a) * h) / 520 - bh / 2;
+          if (x < 0 || y < 0 || x + bw > w || y + bh > h) continue;
+          if (placed.some((q) => x < q.x + q.bw && x + bw > q.x && y < q.y + q.bh && y + bh > q.y)) continue;
+          placed.push({ t, text, size, x, y, bw, bh }); break;
+        }
+      }
+      if (placed.length >= words.length * 0.95) break;
+    }
+    const svg = frame(w, full);
+    if (legend) cardKey(svg, c, full);
+    placed.forEach((q, i) => {
+      const e = T(q.x + q.bw / 2, q.y + q.bh / 2 + q.size * 0.36, q.text, { "font-size": q.size.toFixed(1), "font-weight": 700, "text-anchor": "middle",
+        fill: q.t.lean > 0 ? c.up : q.t.lean < 0 ? c.down : c.mid, class: "pop" });
+      e.style.setProperty("--d", `${i * 28}ms`); svg.append(e);
+    });
+    return { svg, near: "box", shown: placed.length, pts: placed.map((q) => ({ x: q.x + q.bw / 2, y: q.y + q.bh / 2, box: [q.x, q.y, q.bw, q.bh], title: q.t.name,
+      rows: tagRows(q.t) })) };
+  }
+
+  /** Taste: each year's five most-used tags; lines follow a tag from one year to the next.
+   *  Years that do not fit side by side continue on a second band. */
+  /** The largest way to show a whole tag in a cell: one smaller line while it stays readable, then two or three lines. */
+  function whole(name, size, maxW, maxH) {
+    const parts = name.match(/[!-~]+|\s+|[^!-~\s]/gu) || [name];
+    const split = (n, from) => {                                // the most even way to cut parts[from…] into n lines
+      const rest = parts.slice(from).join("").trim();
+      if (n === 1) return { lines: [rest], wide: measure(rest, size, 700) };
+      let best = null;
+      for (let k = from + 1; k <= parts.length - n + 1; k++) {
+        const line = parts.slice(from, k).join("").trim(), tail = split(n - 1, k), wide = Math.max(measure(line, size, 700), tail.wide);
+        if (!best || wide < best.wide) best = { lines: [line, ...tail.lines], wide };
+      }
+      return best;
+    };
+    let best = null;
+    for (let n = 1; n <= Math.min(3, parts.length); n++) {
+      const cut = split(n, 0), fits = Math.min(size, (size * maxW) / cut.wide, maxH / (n * 1.12));
+      if (!best || fits > best.size) best = { lines: cut.lines, size: fits };
+      if (best.size >= 11) break;
+    }
+    return best;
+  }
+
+  function ranks(years, w) {
+    const c = THEME.taste, names = [...new Set(years.flatMap((y) => y.top.map((t) => t.name)))];
+    let per = Math.ceil(years.length / Math.ceil(years.length / Math.max(3, Math.floor(w / 54))));
+    while (per > 3 && names.some((n) => whole(n, 11, w / per - 10, 32).size < 10)) per--;      // fewer years in a row before a tag gets too small to read
+    const bands = Math.ceil(years.length / per), cw = w / per;
+    const fs = Math.max(11, Math.min(20, cw / 5.1)), rh = Math.max(bands > 1 ? 36 : 44, fs * 2.7), sub = Math.max(10, fs * 0.72);
+    const under = (y) => { const t = say(y.thin ? "ranks.yearThin" : "ranks.yearBooks", { n: y.books }); return measure(t, sub) > cw - 6 ? t.split("·") : [t]; };   // two lines where one would touch its neighbour
+    const top = fs * 3.3 + (years.some((y) => under(y).length > 1) ? sub * 1.25 : 0), band = top + 5 * rh + 26;
+    const h = bands * band - 26, svg = frame(w, h), lines = S("g"), labels = S("g"), X = (i) => ((i % per) + 0.5) * cw, Y = (i, k) => Math.floor(i / per) * band + top + (k + 0.5) * rh;
+    svg.append(lines, labels);
+    const pts = [];
+    years.forEach((y, i) => {
+      const y0 = Math.floor(i / per) * band;
+      labels.append(T(X(i), y0 + fs * 1.1, y.year, { "font-size": fs * 1.1, "font-weight": 700, "text-anchor": "middle", fill: c.ink }),
+        ...under(y).map((line, k) => T(X(i), y0 + fs * 2.4 + k * sub * 1.25, line, { "font-size": sub, "text-anchor": "middle", fill: c.muted })));
+      y.top.forEach((t, k) => {
+        const next = (i + 1) % per && years[i + 1] ? years[i + 1].top.findIndex((q) => q.name === t.name) : -1;
+        if (next >= 0) { const l = S("path", { d: `M${X(i)} ${Y(i, k)}C${X(i) + cw / 2} ${Y(i, k)} ${X(i) + cw / 2} ${Y(i, next)} ${X(i + 1)} ${Y(i, next)}`, fill: "none", stroke: c.line, "stroke-width": 2 }); l.dataset.tag = t.name; lines.append(l); }
+        const { lines: text, size } = whole(t.name, fs, cw - 10, rh - 4), bw = Math.max(...text.map((q) => measure(q, size, 700))) + 10, bh = Math.max(fs * 2, text.length * size * 1.12 + 2);
+        labels.append(S("rect", { x: X(i) - bw / 2, y: Y(i, k) - bh / 2, width: bw, height: bh, rx: text.length > 1 ? 6 : fs, fill: c.bg }));
+        text.forEach((q, n) => {
+          const e = T(X(i), Y(i, k) + (n - (text.length - 1) / 2) * size * 1.12 + size * 0.36, q, { "font-size": size, "font-weight": 700, "text-anchor": "middle", fill: c.muted });
+          e.dataset.tag = t.name; labels.append(e);
+        });
+        pts.push({ x: X(i), y: Y(i, k), box: [X(i) - cw / 2, Y(i, k) - rh / 2, cw, rh], tag: t.name, title: say("ranks.tipTitle", { year: y.year, rank: k + 1, tag: t.name }), rows: [[null, t.n, say("ranks.tipCount", { pct: Math.round(t.share * 100) })]] });
+      });
+    });
+    const mark = (tag) => {
+      for (const l of lines.children) { const on = l.dataset.tag === tag; l.setAttribute("stroke", on ? c.ink : c.line); l.setAttribute("stroke-width", on ? 3 : 2); if (on) lines.append(l); }
+      for (const e of labels.querySelectorAll("[data-tag]")) e.setAttribute("fill", e.dataset.tag === tag ? c.ink : c.muted);
+    };
+    return { svg, pts, near: "box", mark };
+  }
+
+  /** Taste: tags that share books. Pill size = how often; colour = same rating scale as the cloud. */
+  function network(net, w, { height } = {}) {
+    const c = THEME.taste, small = w < 480, h = height || (small ? 540 : 580), keep = new Set(net.nodes.slice(0, small ? 24 : 40).map((n) => n.name));
+    const links = net.links.filter((l) => keep.has(l.a) && keep.has(l.b)), linked = new Set(links.flatMap((l) => [l.a, l.b])), most = Math.sqrt(net.nodes[0].n), lo = small ? 11.5 : 13, hi = small ? 24 : 32;
+    const nodes = net.nodes.filter((n) => linked.has(n.name)).map((t, i, all) => {
+      const size = lo + (hi - lo) * Math.max(0, (Math.sqrt(t.n) - 1.7) / Math.max(0.1, most - 1.7)), text = fit(t.name, size, 700, w * 0.4), a = i * 2.39996, r = Math.sqrt(i / all.length);
+      return { t, text, size, bw: measure(text, size, 700) + size * 0.95, bh: size * 1.6, x: w / 2 + Math.cos(a) * r * w * 0.42, y: h / 2 + Math.sin(a) * r * h * 0.42 };
+    });
+    const by = new Map(nodes.map((n) => [n.t.name, n])), top = Math.max(1, ...links.map((l) => l.n));
+    for (let step = 0; step < 520; step++) {          // fixed start, no randomness: the same shelf always draws the same map
+      const heat = 1 - step / 520;
+      for (const p of nodes) { p.dx = (w / 2 - p.x) * 0.02 * Math.min(1.6, h / w); p.dy = (h / 2 - p.y) * 0.02 * Math.min(1.6, w / h); }
+      for (let i = 0; i < nodes.length; i++) for (let j = i + 1; j < nodes.length; j++) {
+        const p = nodes[i], q = nodes[j], x = p.x - q.x || 0.01, y = p.y - q.y || 0.01, d2 = x * x + y * y, f = (w * h * 0.02) / nodes.length / d2;
+        p.dx += x * f; p.dy += y * f; q.dx -= x * f; q.dy -= y * f;
+      }
+      for (const l of links) { const p = by.get(l.a), q = by.get(l.b), x = q.x - p.x, y = q.y - p.y, f = 0.03 + 0.05 * (l.n / top); p.dx += x * f; p.dy += y * f; q.dx -= x * f; q.dy -= y * f; }
+      for (const p of nodes) { p.x += Math.max(-14, Math.min(14, p.dx)) * heat; p.y += Math.max(-14, Math.min(14, p.dy)) * heat; }
+      for (let i = 0; i < nodes.length; i++) for (let j = i + 1; j < nodes.length; j++) {   // pills never overlap
+        const p = nodes[i], q = nodes[j], ox = (p.bw + q.bw) / 2 + 7 - Math.abs(p.x - q.x), oy = (p.bh + q.bh) / 2 + 7 - Math.abs(p.y - q.y);
+        if (ox <= 0 || oy <= 0) continue;
+        if (ox < oy) { const s = (p.x < q.x ? -ox : ox) / 2; p.x += s; q.x -= s; } else { const s = (p.y < q.y ? -oy : oy) / 2; p.y += s; q.y -= s; }
+      }
+      for (const p of nodes) { p.x = Math.max(p.bw / 2, Math.min(w - p.bw / 2, p.x)); p.y = Math.max(p.bh / 2, Math.min(h - p.bh / 2, p.y)); }
+    }
+    const svg = frame(w, h), lines = S("g", { class: "fade" }), pills = S("g");
+    svg.append(lines, pills);
+    for (const l of links) { const p = by.get(l.a), q = by.get(l.b), e = S("line", { x1: p.x, y1: p.y, x2: q.x, y2: q.y, stroke: c.line, "stroke-width": (1.5 + 6 * (l.n / top)).toFixed(1), "stroke-linecap": "round" }); e.dataset.a = l.a; e.dataset.b = l.b; lines.append(e); }
+    nodes.forEach((p, i) => {
+      const g = S("g", {}, S("rect", { x: p.x - p.bw / 2, y: p.y - p.bh / 2, width: p.bw, height: p.bh, rx: p.bh / 2, fill: p.t.lean > 0 ? c.up : p.t.lean < 0 ? c.down : c.mid }),
+        T(p.x, p.y + p.size * 0.36, p.text, { "font-size": p.size.toFixed(1), "font-weight": 700, "text-anchor": "middle", fill: c.dark }));
+      g.dataset.tag = p.t.name; const wrap = S("g", { class: "pop" }, g); wrap.style.setProperty("--d", `${i * 25}ms`); pills.append(wrap);
+    });
+    const mark = (tag) => {
+      const near = new Set([tag]);
+      for (const e of lines.children) { const on = e.dataset.a === tag || e.dataset.b === tag; if (on) { near.add(e.dataset.a); near.add(e.dataset.b); } e.setAttribute("stroke", on ? c.ink : c.line); }
+      for (const g of pills.querySelectorAll("[data-tag]")) g.setAttribute("opacity", near.has(g.dataset.tag) ? 1 : 0.35);
+    };
+    const reset = () => { for (const e of lines.children) e.setAttribute("stroke", c.line); for (const g of pills.querySelectorAll("[data-tag]")) g.removeAttribute("opacity"); };
+    const pts = nodes.map((p) => ({ x: p.x, y: p.y - p.bh / 2, box: [p.x - p.bw / 2 - 3, p.y - p.bh / 2 - 3, p.bw + 6, p.bh + 6], tag: p.t.name, title: p.t.name,
+      rows: [[null, p.t.n, say("network.tipCount")], ...links.filter((l) => l.a === p.t.name || l.b === p.t.name).slice(0, 5).map((l) => [null, l.a === p.t.name ? l.b : l.a, l.n])] }));
+    return { svg, pts, near: "box", mark, reset };
+  }
+
+  /** The same map for a card: laid out at half size, as on a phone, and drawn twice as large so its tags can be read there. */
+  function networkCard(net, w, room) {
+    const svg = frame(w, room), map = network(net, w / 2, { height: (room - 70) / 2 }).svg;
+    map.setAttribute("width", w); map.setAttribute("height", room - 70); svg.append(map);
+    cardKey(svg, THEME.taste, room);
+    return { svg };
+  }
+
+  /** Backlog: one small book per entry, standing on shelves. */
+  function books(b, w, { max = 1500, room } = {}) {
+    const c = THEME.backlog, k = [1, 2, 5, 10, 20, 50, 100].find((v) => (b.want + b.have) / v <= max) || 200;
+    const fs = Math.max(15, Math.min(32, w / 28)), shape = (bw) => { const gap = Math.max(2.6, bw * 0.28); return { bw, pitch: bw + gap, bh: bw * 3.6, row: bw * 3.6 + 11, per: Math.floor((w + gap) / (bw + gap)) }; };
+    const tall = (q) => [b.have, b.want].reduce((s, n) => s + (n ? fs + 36 + Math.ceil(n / k / q.per) * q.row : 0), 0);
+    let q = shape(w < 480 ? 5 : w > 800 ? 8 : 6);
+    if (room) for (let bw = 22; bw >= 3; bw--) if (tall(q = shape(bw)) <= room) break;   // card: the largest books that fit
+    const { bw, pitch, bh, row, per } = q;
+    const groups = [["看过", b.have, READ], ["想看", b.want, WANT]].filter((g) => g[1]), svg = S("svg"); let y = 0;
+    for (const [name, n, color] of groups) {
+      svg.append(T(0, y + fs, `${name} ${n}`, { "font-size": fs, "font-weight": 700, fill: c.ink })); y += fs + 14;
+      const count = Math.max(1, Math.round(n / k));
+      for (let r = 0; r * per < count; r++, y += row) {
+        const here = Math.min(per, count - r * per); let d = "";
+        for (let i = 0; i < here; i++) d += `M${(i * pitch).toFixed(1)} ${y}h${bw}v${bh.toFixed(1)}h-${bw}z`;
+        const e = S("path", { d, fill: color, class: "fall" }); e.style.setProperty("--d", `${Math.min(r, 14) * 70}ms`);
+        svg.append(e, S("line", { x1: 0, x2: per * pitch - (pitch - bw), y1: y + bh + 1.5, y2: y + bh + 1.5, stroke: c.line, "stroke-width": 2 }));
+      }
+      y += 22;
+    }
+    for (const [a, v] of Object.entries({ width: w, height: y, viewBox: `0 0 ${w} ${y}`, "font-family": FONT })) svg.setAttribute(a, v);
+    return { svg, unit: k };
+  }
+
+  /** Dropped: fics lying in toppled piles, one pile per reason. A fic with two reasons lies in both.
+   *  Titles go on the spines where they fit; a card leaves them off. */
+  function piles(list, w, { titles = true, room } = {}) {
+    const c = THEME.dropped, cw = w / list.length, fs = Math.max(12, Math.min(room ? 32 : 20, cw / 3.9)), most = Math.max(...list.map((p) => p.books.length));
+    const space = room ? room - fs * 4 : w < 480 ? 340 : 400, k = [1, 2, 5, 10, 20, 50].find((v) => space / Math.ceil(most / v) >= 4) || 100;
+    const pitch = Math.min(room ? 64 : w < 480 ? 24 : 34, space / Math.ceil(most / k)), gap = pitch > 9 ? 3 : 1, th = pitch - gap, bw = Math.min(cw * 0.86, room ? 200 : 170);
+    const base = fs * 1.9 + Math.ceil(most / k) * pitch, h = base + fs * 2.1, svg = frame(w, h), pts = [], top = list[0].books.length;
+    const lean = (i, j) => Math.sin((i + 1) * 12.9898 + (j + 1) * 78.233);                      // the same shelf always topples the same way
+    svg.append(S("line", { x1: 0, x2: w, y1: base + 1, y2: base + 1, stroke: c.line, "stroke-width": 2 }));
+    list.forEach((p, i) => {
+      const x = (i + 0.5) * cw, high = p.books.length === top, n = Math.ceil(p.books.length / k), fill = high ? c.top : c.book;
+      for (let j = 0; j < n; j++) {
+        const b = p.books[j * k], slip = lean(i, j) * cw * 0.055, y = base - (j + 1) * pitch + gap, tilt = th > 9 ? lean(j, i) * 1.3 : 0;
+        const g = S("g", {}, S("rect", { x: x - bw / 2 + slip, y, width: bw, height: th, rx: Math.min(3, th / 3), fill }));
+        if (titles && k === 1 && th >= 17 && bw >= 90) g.append(T(x + slip, y + th / 2 + 4.5, fit(b.title, 12.5, 600, bw - 14), { "font-size": 12.5, "font-weight": 600, "text-anchor": "middle", fill: c.dark }));
+        g.dataset.tag = b.key;
+        if (tilt) g.setAttribute("transform", `rotate(${tilt.toFixed(2)} ${x.toFixed(1)} ${(y + th / 2).toFixed(1)})`);
+        const wrap = S("g", { class: "fall" }, g); wrap.style.setProperty("--d", `${Math.min(1400, j * 1400 / Math.max(12, n)) + i * 60}ms`);
+        svg.append(wrap);
+        pts.push({ x: x + slip, y, box: [x - cw / 2, y - gap, cw, pitch], tag: b.key, title: k > 1 ? "" : `《${b.title}》`, rows: p.books.slice(j * k, j * k + Math.min(k, 3)).map((q) => [null, k > 1 ? `《${q.title}》` : "", q.said.length > 60 ? q.said.slice(0, 60) + "…" : q.said]) });
+      }
+      svg.append(T(x, base - n * pitch - fs * 0.5, p.books.length, { "font-size": fs * 1.05, "font-weight": 700, "text-anchor": "middle", fill: c.ink }),
+        T(x, base + fs * 1.5, say(`dropped.reasons.${p.id}`), { "font-size": fs, "font-weight": high ? 700 : 400, "text-anchor": "middle", fill: high ? c.ink : c.muted }));
+    });
+    const books = [...svg.querySelectorAll("[data-tag]")];
+    return { svg, pts, near: "box", mark: (tag) => books.forEach((g) => g.setAttribute("opacity", +g.dataset.tag === tag ? 1 : 0.3)), reset: () => books.forEach((g) => g.removeAttribute("opacity")) };
+  }
+
+  /** Personality: rating distribution. */
+  function histogram(hist, w) {
+    const c = THEME.persona, h = 230, fs = 12, svg = frame(w, h), max = Math.max(1, ...hist.map((x) => x[1])), slot = w / hist.length, bw = Math.min(24, slot - 6), base = h - 26, pts = [];
+    svg.append(S("line", { x1: 0, x2: w, y1: base, y2: base, stroke: c.muted }));
+    hist.forEach(([v, n], i) => {
+      const x = (i + 0.5) * slot, bh = (n / max) * (base - 26), r = Math.min(4, bh), hot = n === max;
+      if (n) svg.append(S("path", { d: `M${x - bw / 2} ${base}v${-(bh - r)}q0 ${-r} ${r} ${-r}h${bw - 2 * r}q${r} 0 ${r} ${r}v${bh - r}z`, fill: hot ? c.hot : c.bar, class: "grow" }));
+      if (hot || v === 5) svg.append(T(x, base - bh - 7, n, { "font-size": 14, "font-weight": 700, "text-anchor": "middle", fill: c.ink }));
+      svg.append(T(x, h - 8, v, { "font-size": fs, "text-anchor": "middle", fill: c.muted }));
+      pts.push({ x, y: base - bh, box: [i * slot, 0, slot, h], title: say("persona.histLabel", { star: v }), rows: [[null, n, say("persona.histCount")]] });
+    });
+    return { svg, pts, near: "box" };
+  }
+
+  /** Personality: where you sit between two poles; the tick is the middle of the scale. */
+  function traits(list, w) {
+    const c = THEME.persona, u = Math.max(1, Math.min(2.2, w / 420)), fs = 13 * u, rh = 58 * u, svg = frame(w, list.length * rh);
+    list.forEach((t, i) => {
+      const y = i * rh + fs, r = 8 * Math.min(u, 1.7), x = r + t.at * (w - 2 * r), ly = y + 14 * u;
+      const [low, high] = say(`persona.traits.${t.id}`), lit = (on) => ({ "font-size": fs, "font-weight": on ? 700 : 400, fill: on ? c.ink : c.muted });
+      svg.append(T(0, y, low, lit(t.at < 0.5)), T(w, y, high, { ...lit(t.at >= 0.5), "text-anchor": "end" }),
+        S("line", { x1: 0, x2: w, y1: ly, y2: ly, stroke: c.line, "stroke-width": 4 * Math.min(u, 1.6), "stroke-linecap": "round" }),
+        S("line", { x1: w / 2, x2: w / 2, y1: ly - r, y2: ly + r, stroke: c.muted, "stroke-width": 2 }),
+        S("circle", { cx: x, cy: ly, r, fill: c.hot, stroke: c.bg, "stroke-width": 2, class: "pop" }));
+    });
+    return { svg };
+  }
+
+  root.SaowenCharts = { THEME, FONT, READ, WANT, S, T, frame, measure, fit, cnDate, heatmap, growth, cloud, ranks, network, networkCard, books, piles, histogram, traits };
+})(window);
+</script>
+<script>/* Saowen Wrapped – the page. Everything is computed in the browser; nothing is sent anywhere.
+ * All text from the file is inserted with textContent, never as HTML. The page's own words live in text.js. */
+(function () {
+  "use strict";
+  const C = window.SaowenCore, Story = window.SaowenStory, V = window.SaowenCharts, { t: say } = window.SaowenText;
+  // Which Time views to show. Two while they are being compared: drop one name to keep the other.
+  const TIME_VIEWS = ["heatmap", "growth"];
+
+  const $ = (id) => document.getElementById(id);
+  const el = (tag, props = {}, ...kids) => {
+    const e = Object.assign(document.createElement(tag), props);
+    e.append(...kids.flat().filter((k) => k !== null && k !== undefined && k !== false));
+    return e;
+  };
+  const p = (text, className = "") => el("p", { className, textContent: text });
+  const num = (n) => n.toLocaleString("en-US");
+  const calm = matchMedia("(prefers-reduced-motion:reduce)").matches || !("IntersectionObserver" in window);
+  const month = (k) => V.cnDate(k.slice(0, 7));
+
+  function decode(buffer) {
+    try { return new TextDecoder("utf-8", { fatal: true }).decode(buffer); }
+    catch { return new TextDecoder("gbk").decode(buffer); }   // the site's old export was named ansi.csv
+  }
+
+  // ---------- building blocks ----------
+  let plots = [];
+  const panel = (...kids) => el("div", { className: "panel" }, ...kids);
+  const big = (n) => { const e = el("span", { className: "big", textContent: num(n) }); e.dataset.count = n; return e; };
+  const key = (...items) => el("div", { className: "key" }, items.map(([color, label]) => el("span", {}, el("i", { style: `background:${color}` }), label)));
+  const table = (heads, rows) => el("details", {}, el("summary", { textContent: say("common.showTable") }), el("div", { className: "scroll", tabIndex: 0 },
+    el("table", {}, el("thead", {}, el("tr", {}, heads.map((h) => el("th", { textContent: h, scope: "col" })))),
+      el("tbody", {}, rows.map((r) => el("tr", {}, r.map((c) => el("td", { textContent: c }))))))));
+
+  /** A chart that redraws itself at the width it is given. `bare` draws it without titles, for the long picture. */
+  function plot(label, draw, bare = draw) {
+    const host = el("div", { className: "plot" }), item = { host, bare, width: 0 };
+    item.paint = () => {
+      const w = Math.floor(host.clientWidth);
+      if (!w || w === item.width) return;
+      item.width = w;
+      const chart = draw(w);
+      if (!chart) { host.remove(); return; }
+      chart.svg.setAttribute("aria-label", label);
+      chart.svg.setAttribute("role", chart.pts ? "group" : "img");
+      host.replaceChildren(chart.svg);
+      if (chart.pts && chart.pts.length) interact(chart);
+    };
+    plots.push(item);
+    return host;
+  }
+
+  // ---------- tooltip: pointer, touch and arrow keys share one path ----------
+  const tip = $("tip");
+  const hideTip = () => tip.classList.add("hidden");
+  function interact({ svg, pts, near, mark, reset }) {
+    const cursor = V.S("g", { "pointer-events": "none" }); let at = -1;
+    svg.append(cursor); svg.setAttribute("tabindex", 0); svg.style.cursor = "default";
+    const clear = () => { at = -1; cursor.replaceChildren(); hideTip(); if (reset) reset(); };
+    const show = (i) => {
+      const q = pts[i], box = svg.getBoundingClientRect(), k = box.width / svg.viewBox.baseVal.width; at = i;
+      cursor.replaceChildren(...(near === "x" ? [V.S("line", { x1: q.x, x2: q.x, y1: q.line[0], y2: q.line[1], stroke: "currentColor", "stroke-width": 1 })]
+        : near === "xy" ? [V.S("circle", { cx: q.x, cy: q.y, r: q.r + 2, fill: "none", stroke: "currentColor", "stroke-width": 2 })] : []));
+      if (mark) mark(q.tag);
+      tip.replaceChildren(el("div", { className: "t", textContent: q.title }), ...q.rows.map(([color, v, label]) => el("div", {},
+        color && el("i", { style: `background:${color}` }), el("b", { textContent: v }), ` ${label}`)));
+      tip.classList.remove("hidden");
+      const x = box.left + q.x * k, y = box.top + q.y * k, w = tip.offsetWidth, h = tip.offsetHeight;
+      const beside = x - w - 14 >= 8 ? x - w - 14 : x + 14;   // next to the crosshair, not over the lines at it
+      tip.style.left = `${Math.max(8, Math.min(innerWidth - w - 8, near === "x" ? beside : x - w / 2))}px`;
+      tip.style.top = `${y - h - 16 > 50 ? y - h - 16 : y + 20}px`;
+    };
+    const find = (ev) => {
+      const box = svg.getBoundingClientRect(), k = svg.viewBox.baseVal.width / box.width, x = (ev.clientX - box.left) * k, y = (ev.clientY - box.top) * k;
+      if (near === "box") return pts.findIndex(({ box: b }) => x >= b[0] && x <= b[0] + b[2] && y >= b[1] && y <= b[1] + b[3]);
+      let best = -1, least = Infinity;
+      pts.forEach((q, i) => { const d = near === "x" ? Math.abs(q.x - x) : Math.hypot(q.x - x, q.y - y); if (d < least && (near === "x" || d <= Math.max(q.r, 12))) { least = d; best = i; } });
+      return best;
+    };
+    const move = (ev) => { const i = find(ev); if (i < 0) clear(); else if (i !== at) show(i); };
+    svg.addEventListener("pointermove", move); svg.addEventListener("pointerdown", move);
+    svg.addEventListener("pointerleave", (ev) => ev.pointerType === "mouse" && clear());
+    svg.addEventListener("blur", clear);
+    svg.addEventListener("keydown", (ev) => {
+      const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[ev.key];
+      if (ev.key === "Escape") clear();
+      if (d) { ev.preventDefault(); show(Math.max(0, Math.min(pts.length - 1, at < 0 ? (near === "x" ? pts.length - 1 : 0) : at + d))); }
+    });
+  }
+  addEventListener("scroll", hideTip, { passive: true });
+
+  // ---------- pictures ----------
+  /** Break text into lines no wider than `max`, keeping 「a tag」, numbers and the shelf's status names whole and never starting a line with a comma. */
+  function wrap(text, size, weight, max) {
+    const out = [], mark = (s) => "，。、；）".includes(s); let line = [];
+    const parts = text.split(/(「[^」]{1,10}」|[\w.,%★±]+|想看|在看|看过|搁置|抛弃)/).filter(Boolean).flatMap((s) => (/^([「\w.,%★±]|(想看|在看|看过|搁置|抛弃)$)/.test(s) && V.measure(s, size, weight) <= max ? [s] : [...s]));
+    for (const s of parts) {
+      const over = V.measure(line.join("") + s, size, weight) - max;
+      let cut = line.length;                                                  // a comma may hang over the edge a little; otherwise the word before it moves down too
+      if (mark(s)) { if (over <= size * 0.6) cut = 0; else do cut--; while (cut > 0 && mark(line[cut])); }
+      if (over > 0 && cut > 0) { out.push(line.slice(0, cut).join("").trim()); line = line.slice(cut); }
+      line.push(s);
+    }
+    const rest = line.join("").trim();
+    return rest ? [...out, rest] : out;
+  }
+  const foot = (now) => say("share.cardFoot", { date: `${now.getFullYear()}-${now.getMonth() + 1}-${now.getDate()}` });
+  const picture = (svg) => new Promise((done, fail) => {
+    const pic = new Image(); pic.onload = () => done(pic); pic.onerror = fail;
+    pic.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(new XMLSerializer().serializeToString(svg));
+  });
+  const download = (href, name) => { const a = el("a", { href, download: name }); document.body.append(a); a.click(); a.remove(); };
+
+  // ---------- the long picture: the whole page in one image ----------
+  // Laid out like the page on a phone, then enlarged, so its small print can be read on a phone.
+  const LW = 432, LP = 24;
+  // Left out: whatever only works on screen, and the data tables, which hold the reader's comments.
+  const SKIP = "details, button, .share, .note, .screen";
+  function strip(panel, id, heading, last) {
+    const c = V.THEME[id], W = LW - 2 * LP, svg = V.frame(LW, 1); let y = 30;
+    const write = (text, size, weight, fill, gap, tight = 1.35) => {
+      let lines = wrap(text, size, weight, W);
+      if (size > 20 && lines.length > 1) for (let max = W - 8; max > W / 2; max -= 8) { const even = wrap(text, size, weight, max); if (even.length > lines.length) break; lines = even; }   // no single character left on the last line
+      for (const line of lines) { y += size * tight; svg.append(V.T(LP, y - size * (tight - 1) / 2 - size * 0.12, line, { "font-size": size, "font-weight": weight, fill })); }
+      y += gap;
+    };
+    const place = (host) => {
+      const item = plots.find((q) => q.host === host), chart = item && item.bare(W);
+      if (!chart) return;
+      const b = chart.svg, w = +b.getAttribute("width"), h = +b.getAttribute("height");
+      for (const [a, v] of Object.entries({ x: LP, y: y + 8, width: w, height: h, overflow: "visible" })) b.setAttribute(a, v);
+      svg.append(b); y += h + 22;
+    };
+    const legend = (e) => {
+      let x = LP; y += 4;
+      for (const item of e.children) {
+        const w = 18 + V.measure(item.textContent, 12) + 14;
+        if (x > LP && x + w - 14 > LP + W) { x = LP; y += 20; }
+        svg.append(V.S("rect", { x, y, width: 11, height: 11, rx: 3, fill: item.firstChild.style.background }), V.T(x + 16, y + 10, item.textContent, { "font-size": 12, fill: c.muted }));
+        x += w;
+      }
+      y += 28;
+    };
+    const list = (e) => {
+      for (const { firstChild: name, lastChild: value } of e.children) {
+        const shown = [...value.childNodes].filter((q) => !q.matches?.(SKIP)).map((q) => q.textContent).join(""), side = V.measure(shown, 13); y += 9;
+        wrap(name.textContent, 16, 700, W - side - 14).forEach((line, i) => {
+          y += 22; svg.append(V.T(LP, y - 5, line, { "font-size": 16, "font-weight": 700, fill: c.ink }));
+          if (!i) svg.append(V.T(LP + W, y - 5, shown, { "font-size": 13, "text-anchor": "end", fill: c.muted }));
+        });
+        y += 8; svg.append(V.S("line", { x1: LP, x2: LP + W, y1: y, y2: y, stroke: c.line, "stroke-width": 1 }));
+      }
+      y += 30;
+    };
+    const walk = (node) => {
+      for (const e of node.children) {
+        if (e.matches(SKIP)) continue;
+        if (e.matches(".plot")) place(e);
+        else if (e.matches(".key")) legend(e);
+        else if (e.matches(".rank")) list(e);
+        else if (e.matches(".big")) { const n = num(+e.dataset.count); let size = 150; while (V.measure(n, size, 800) > W) size -= 4; write(n, size, 800, c.ink, size * 0.12, 1); }
+        else if (e.matches(".verdict")) { for (const part of e.childNodes) if (part.textContent) write(part.textContent, Math.min(64, W / [...part.textContent].length), 800, c.ink, 0, 1.12); y += 12; }
+        else if (e.matches("h2")) write(e.textContent, 27, 800, c.ink, 4, 1.25);
+        else if (e.matches("p")) write(e.textContent, e.matches(".lead") ? 19 : 16, e.matches(".lead") ? 600 : 400, c.ink, 8, 1.45);
+        else walk(e);
+      }
+    };
+    if (heading) write(heading, 15, 700, c.muted, 14);
+    const from = y; walk(panel);
+    if (y === from) return null;                    // nothing on this screen belongs in the picture
+    if (last) { y += 26; write(last, 12, 400, c.muted, 0); }
+    const h = Math.ceil(y + 26);
+    svg.prepend(V.S("rect", { width: LW, height: h, fill: c.bg }));
+    svg.setAttribute("height", h); svg.setAttribute("viewBox", `0 0 ${LW} ${h}`);
+    return { svg, h };
+  }
+  async function longPicture(now) {
+    const strips = [], chapters = [...document.querySelectorAll(".chapter:not(.hidden)")].filter((s) => s.id !== "end");
+    chapters.forEach((chapter, i) => {
+      let named = false;
+      const panels = [...chapter.children];
+      panels.forEach((q, k) => {
+        const s = strip(q, chapter.id, named ? "" : chapter.id === "intro" ? say("share.cardTop") : say(`sections.${chapter.id}`), i === chapters.length - 1 && k === panels.length - 1 ? foot(now) : "");
+        if (s) { strips.push(s); named = true; }
+      });
+    });
+    // Phones refuse canvases over about 16.7 million pixels, so a very long page is enlarged a little less.
+    const tall = strips.reduce((a, s) => a + s.h, 0), k = Math.min(2.5, 16000 / tall, Math.sqrt(16.5e6 / (LW * tall)));
+    const cv = el("canvas", { width: Math.floor(LW * k), height: Math.floor(tall * k) }), g = cv.getContext("2d"); let at = 0;
+    for (const { svg, h } of strips) {
+      const top = Math.round(at * k), bottom = Math.round((at + h) * k); at += h;
+      svg.setAttribute("width", cv.width); svg.setAttribute("height", bottom - top); svg.setAttribute("preserveAspectRatio", "none");
+      g.drawImage(await picture(svg), 0, top, cv.width, bottom - top);
+    }
+    const blob = await new Promise((done) => cv.toBlob(done, "image/png"));
+    if (!blob) throw new Error("no picture");
+    return blob;
+  }
+  let longUrl = "";
+  function longButton(now) {
+    const out = el("div", { className: "long hidden" }), note = p(say("long.contains"), "note");
+    const go = button(say("long.button"), async () => {
+      go.disabled = true; go.textContent = say("long.busy");
+      await new Promise((r) => setTimeout(r, 30));      // let the button change before the work starts
+      try {
+        const blob = await longPicture(now);
+        if (longUrl) URL.revokeObjectURL(longUrl);
+        longUrl = URL.createObjectURL(blob);
+        out.replaceChildren(el("img", { src: longUrl, alt: say("share.cardTop") }));
+        out.classList.remove("hidden"); note.textContent = say("long.contains") + say("share.hint");
+        download(longUrl, "saowen-long.png");
+      } catch { note.textContent = say("long.failed"); }
+      go.disabled = false; go.textContent = say("long.button");
+    });
+    return el("div", { className: "make" }, go, note, out);
+  }
+
+  // ---------- share cards ----------
+  const CW = 1080, CH = 1440, PAD = 80;
+  /** Compose a card from text and a chart, rasterise it, and return the preview with its save button. */
+  function share(theme, file, { hero, line, chart, contains }, now) {
+    const c = V.THEME[theme], name = say(`sections.${theme}`), svg = V.frame(CW, CH), W = CW - 2 * PAD;
+    svg.append(V.S("rect", { width: CW, height: CH, fill: c.bg }), V.T(PAD, 112, say("share.cardTop"), { "font-size": 36, "font-weight": 700, fill: c.ink }),
+      V.T(CW - PAD, 112, name, { "font-size": 36, "text-anchor": "end", fill: c.muted }));
+    let size = 190; while (size > 60 && V.measure(hero, size, 800) > W) size -= 4;
+    svg.append(V.T(PAD - size * 0.04, 150 + size * 0.95, hero, { "font-size": size, "font-weight": 800, fill: c.ink }));
+    let y = 150 + size * 0.95 + 74;
+    for (const text of wrap(line, 40, 600, W)) { svg.append(V.T(PAD, y, text, { "font-size": 40, "font-weight": 600, fill: c.ink })); y += 56; }
+    const room = CH - 120 - y, inner = chart(W, room);
+    if (inner) {
+      const b = inner.svg, w = +b.getAttribute("width"), h = +b.getAttribute("height"), k = Math.min(1, room / h);
+      for (const [a, v] of Object.entries({ x: PAD, y: y + Math.max(0, (room - h * k) / 2), width: w * k, height: h * k })) b.setAttribute(a, v);
+      svg.append(b);
+    }
+    svg.append(V.T(PAD, CH - 56, foot(now), { "font-size": 28, fill: c.muted }));
+    const img = el("img", { alt: `${name}：${hero}，${line}`, width: 210, height: 280 }), save = el("button", { type: "button", textContent: say("share.button") });
+    picture(svg).then((pic) => {
+      const cv = el("canvas", { width: CW, height: CH });
+      cv.getContext("2d").drawImage(pic, 0, 0, CW, CH);
+      img.src = cv.toDataURL("image/png");
+    }).catch(() => { save.disabled = true; });
+    save.addEventListener("click", () => img.src && download(img.src, `saowen-${file}.png`));
+    return el("div", { className: "share reveal" }, img, el("div", {}, el("h3", { textContent: say("share.title") }), contains && p(contains, "muted"), save, p(say("share.hint"), "note")));
+  }
+
+  // ---------- chapters ----------
+  // keep 「a tag」 in one piece when a heading wraps
+  const h2 = (text) => el("h2", {}, text.split(/(「[^」]{1,10}」)/).filter(Boolean).map((s) => (s[0] === "「" ? el("span", { className: "whole", textContent: s }) : s)));
+  const button = (text, act, className = "") => { const b = el("button", { type: "button", textContent: text, className }); b.addEventListener("click", act); return b; };
+  const choose = () => $("file").click();
+
+  function start() {
+    document.title = say("start.tabTitle");
+    $("intro").replaceChildren(panel(el("h1", { textContent: say("start.title") }), p(say("start.lead"), "lead"), button(say("start.button"), choose), p(say("start.privacy"), "note")));
+  }
+  /** What could not be used from the file, in small print: nothing is dropped without saying so. */
+  function doubts({ torn, open, name }, odd) {
+    const why = [["intro.whyStatus", odd.status], ["intro.whyTitle", odd.title], ["intro.whyTorn", torn]].filter(([, n]) => n);
+    return [name.includes("_不完整") && say("intro.partial"), open && say("intro.cut"),
+      why.length > 0 && say("intro.skipped", { n: num(why.reduce((a, [, n]) => a + n, 0)), why: why.map(([k, n]) => say(k, { n: num(n) })).join("，") }),
+      odd.date > 0 && say("intro.badDates", { n: num(odd.date) }), odd.rating > 0 && say("intro.badRatings", { n: num(odd.rating) })].filter(Boolean).join("");
+  }
+  function intro(s, life, doubt) {
+    const when = !life ? say("intro.noDates") : life.stopped ? say("intro.past", { from: month(life.first), to: month(life.last) }) : say("intro.since", { month: month(life.first) });
+    $("intro").replaceChildren(panel(big(s.total), p(when, "lead"), doubt && p(doubt, "note"), p(say("intro.next"), "muted screen")));
+  }
+
+  const timeViews = {
+    heatmap(x, now) {
+      const b = x.busiest;
+      return panel(h2(say("heatmap.title", { month: month(b.key) })),
+        p(say("heatmap.body", { n: b.n }) + (x.stopped ? say("heatmap.stopped", { date: V.cnDate(x.last) }) : "")),
+        plot(say("heatmap.title", { month: month(b.key) }), (w) => V.heatmap(x, w)),
+        table(say("heatmap.table"), x.months.map((m) => [m.key, m.n, m.by["看过"] || 0, m.by["想看"] || 0, m.n - (m.by["看过"] || 0) - (m.by["想看"] || 0)])),
+        share("time", "time-calendar", { hero: say("heatmap.cardHero", { month: month(b.key) }), line: say("heatmap.cardLine", { n: b.n }), chart: (w) => V.heatmap(x, w, { font: 25 }) }, now));
+    },
+    growth(x, now) {
+      const g = x.growth, end = g[g.length - 1], ago = g[Math.max(0, g.length - 13)], diff = end.want - end.read, wider = diff > ago.want - ago.read, at = month(x.last);
+      const title = say(diff > 0 ? "growth.titleWant" : diff < 0 ? "growth.titleRead" : "growth.titleEven", { n: num(Math.abs(diff)) });
+      const line = x.stopped ? say("growth.stopped", { month: at }) : diff < 0 ? say("growth.ahead") : diff > 0 && !x.daily && g.length >= 13 && !wider ? say("growth.narrower") : "";
+      // The card gives the whole shelf, as the first page does, so its line also names what the chart does not draw.
+      const rest = (x.others ? say("growth.cardOthers", { n: num(x.others) }) : "") + (x.undated ? say("growth.cardUndated", { n: num(x.undated) }) : "");
+      return panel(h2(title), line && p(line),
+        plot(title, (w) => V.growth(x, w)),
+        x.undated > 0 && p(say("growth.undated", { n: x.undated }), "note"),
+        table(x.daily ? [say("growth.day"), ...say("growth.table").slice(1)] : say("growth.table"), g.map((m) => [m.key, m.want, m.read, m.drop, m.addedWant, m.addedRead, m.addedDrop])),
+        share("time", "time-shelf", { hero: say("growth.cardHero", { n: num(x.entries + x.undated) }), line: say(x.stopped ? "growth.cardLinePast" : "growth.cardLine", { read: num(end.read), want: num(end.want), drop: num(end.drop), rest, month: at }), chart: (w, room) => V.growth(x, w, { height: Math.min(room, 820), font: 30 }) }, now));
+    },
+  };
+
+  function cloudPanel(x, now) {
+    const c = V.THEME.taste, top = x.tags[0], part = x.cover < 0.25, liked = !part && x.liked && x.liked.name !== top.name ? x.liked : null;
+    const title = say(part ? "cloud.titlePart" : liked ? "cloud.titleTwo" : "cloud.titleOne", { top: top.name, liked: liked && liked.name });
+    return panel(h2(title), p(liked ? say("cloud.bodyTwo", { liked: liked.name, n: liked.n, avg: liked.avg.toFixed(2), mean: x.avg.toFixed(2) }) : say("cloud.bodyOne", { total: num(x.tagged), n: top.n, top: top.name })),
+      plot(title, (w) => V.cloud(x.tags, w, Math.max(400, Math.min(520, w * 0.6)))),
+      key([c.up, say("cloud.above")], [c.mid, say("cloud.near")], [c.down, say("cloud.below")]),
+      p(say("cloud.basis", { tagged: num(x.tagged), pct: Math.round(x.cover * 100) }) + say("cloud.note", { n: num(x.distinct) }), "note"),
+      table(say("cloud.table"), x.tags.slice(0, 60).map((q) => [q.name, q.n, q.avg === null ? "—" : q.avg.toFixed(2), q.rated])),
+      share("taste", "taste", { hero: x.tags[0].name, line: say(x.cover < 0.25 ? "cloud.cardLinePart" : "cloud.cardLine", { n: x.tags[0].n }), chart: (w, room) => V.cloud(x.tags, w, room, { limit: 30, maxSize: 200, legend: true }), contains: say("share.withTags", { n: 30 }) }, now));
+  }
+  function ranksPanel(x) {
+    const solid = x.years.filter((y) => !y.thin), from = solid[0].top[0].name, to = solid[solid.length - 1].top[0].name;
+    const title = say(from !== to ? "ranks.titleChanged" : "ranks.titleSame", { from, to });
+    return panel(h2(title),
+      plot(title, (w) => { const r = V.ranks(x.years, w); r.mark(to); return r; }),
+      x.skipped > 0 && p(say("ranks.skipped"), "note"),
+      table(say("ranks.table"), x.years.map((y) => [y.year, y.books, y.top.map((q) => `${q.name} ${q.n}`).join("、")])));
+  }
+  function networkPanel(x, now) {
+    const c = V.THEME.taste, net = x.network, top = net.links[0], title = say("network.title", { a: top.a, b: top.b });
+    return panel(h2(title), p(say("network.body", { n: top.n })), plot(title, (w) => V.network(net, w)),
+      key([c.up, say("cloud.above")], [c.mid, say("cloud.near")], [c.down, say("cloud.below")]),
+      p(say("network.note", { min: Story.PAIR_MIN }), "note"),
+      table(say("network.table"), net.all.slice(0, 80).map((l) => [l.a, l.b, l.n, l.lift.toFixed(1)])),
+      share("taste", "taste-network", { hero: say("network.cardHero"), line: say("network.cardLine", { a: top.a, b: top.b, n: top.n }), chart: (w, room) => V.networkCard(net, w, room), contains: say("share.withLinked") }, now));
+  }
+  function tasteChapter(x, s, now) {
+    const out = [], rich = x.enough;
+    if (rich) out.push(cloudPanel(x, now));
+    if (x.years.length) out.push(ranksPanel(x));
+    if (x.network) out.push(networkPanel(x, now));
+    const list = (rows) => el("ol", { className: "rank" }, rows.map(([a, b]) => el("li", {}, el("b", { textContent: a }), el("span", {}, ...[b].flat()))));
+    const authors = s.authors.filter((a) => a.name && a.books >= 2).slice(0, 8);
+    if (authors.length || s.top.length) out.push(panel(el("div", { className: "two" },
+      authors.length > 0 && el("div", { className: "reveal" }, h2(say("lists.authors")), list(authors.map((a) => [a.name, [say("lists.authorBooks", { n: a.books }), a.avg !== null && el("span", { className: "screen", textContent: say("lists.authorAvg", { avg: a.avg.toFixed(1) }) })]]))),
+      s.top.length > 0 && el("div", { className: "reveal" }, h2(say("lists.top")), list(s.top.slice(0, 8).map((r) => [`《${r.title}》`, `${r.rating.toFixed(1)}★`]))))));
+    return out;
+  }
+
+  function backlogChapter(b, now) {
+    const y = b.years, time = y && (y >= 1.5 ? say("backlog.years", { n: Math.round(y) }) : say("backlog.months", { n: Math.max(1, Math.round(y * 12)) }));
+    const vars = { time, n: b.finished, pace: Math.max(1, Math.round(b.pace)), from: b.from, to: b.to, want: num(b.want), have: num(b.have) }, short = b.small && b.have > b.want;
+    const chart = plot(`看过 ${vars.have}，想看 ${vars.want}`, (w) => V.books(b, w));
+    const oldest = b.oldest && p(say("backlog.oldest", { title: b.oldest.title, date: V.cnDate(b.oldest.date) }), "muted screen");
+    const card = share("backlog", "backlog", { hero: say("backlog.cardHero", { n: short ? vars.have : vars.want }), line: say(short ? "backlog.smallCard" : `backlog.cardLines.${b.basis}`, vars),
+      chart: (w, room) => V.books(b, w, { room: room - 20 }) }, now);
+    if (short) return [panel(p(say("backlog.smallBody"), "lead"), oldest, chart, card)];
+    return [panel(big(b.want), p(say("backlog.lead"), "lead"), oldest), panel(b.basis !== "none" && p(say(`backlog.bodies.${b.basis}`, vars), "lead"), chart, card)];
+  }
+
+  function droppedChapter(d, now) {
+    const names = d.top.map((id) => say(`dropped.reasons.${id}`));
+    const out = [panel(big(d.n), p(say("dropped.lead"), "lead"))];
+    if (!d.piles.length) return out;
+    const [a, b] = names, title = say(names.length === 1 ? "dropped.titleOne" : names.length === 2 ? "dropped.titleTwo" : "dropped.titleMany", { a, b });
+    out.push(panel(h2(title), p(say("dropped.body", { known: num(d.known) }), "screen"), plot(title, (w) => V.piles(d.piles, w), (w) => V.piles(d.piles, w, { titles: false })),
+      table(say("dropped.table"), [...d.piles, { id: "other", books: d.unsorted }].flatMap((q) => q.books.map((k) => [say(`dropped.reasons.${q.id}`), k.title, k.said]))),
+      share("dropped", "dropped", { hero: say("dropped.cardHero", { n: num(d.n) }), line: say(names.length === 1 ? "dropped.cardOne" : names.length === 2 ? "dropped.cardTwo" : "dropped.cardMany", { a, b }), chart: (w, room) => V.piles(d.piles, w, { titles: false, room }) }, now)));
+    return out;
+  }
+
+  function personaChapter(me, s, now) {
+    const adjective = say(`persona.adjectives.${me.adjective}`), noun = say(`persona.nouns.${me.noun}`);
+    const value = (id) => { const t = me.traits.find((q) => q.id === id); return t && t.value; };
+    const why = say("persona.why", {
+      a: say(`persona.whyAdjective.${me.adjective}`, { rated: me.rated, five: me.five, v: value({ passionate: "spread", even: "spread" }[me.adjective] || "rating") }),
+      b: say(`persona.whyNoun.${me.noun}`, { v: value({ hoarder: "hoard", dropper: "drop", finisher: "drop", loyal: "range", omnivore: "range", critic: "talk" }[me.noun]) }) });
+    const best = say("persona.histTitle", { star: s.mostGiven[0] }), traits = me.traits.filter((q) => q.id !== "talk");   // 写评论的多少只用来选称号
+    return [panel(p(say("persona.lead"), "lead"), el("span", { className: "verdict reveal" }, adjective, el("br"), noun), p(why + "。", "lead")),
+      panel(el("div", { className: "two" },
+        me.rated > 0 && el("div", {}, h2(best), plot(best, (w) => V.histogram(s.histogram, w)), table(say("persona.histTable"), s.histogram)),
+        traits.length > 0 && el("div", {}, h2(say("persona.traitsTitle")), plot(traits.map((q) => say(`persona.traits.${q.id}`)[q.at < 0.5 ? 0 : 1]).join("、"), (w) => V.traits(traits, w)))),
+                share("persona", "persona", { hero: adjective + noun, line: why, chart: (w) => V.traits(traits, w) }, now))];
+  }
+
+  // ---------- page ----------
+  let watchers = [];
+  /** The records again, safe to open in a spreadsheet. The user's own file stays the backup. */
+  function saveSheet({ header, rows }) {
+    const url = URL.createObjectURL(new Blob([C.toSheetCSV(rows, header)], { type: "text/csv;charset=utf-8" }));
+    download(url, "saowen_表格版.csv"); setTimeout(() => URL.revokeObjectURL(url), 60000);
+  }
+  function render(s, x, now, file, odd) {
+    watchers.forEach((w) => w.disconnect()); watchers = []; plots = []; hideTip();
+    document.documentElement.classList.toggle("anim", !calm);
+    intro(s, x.span, doubts(file, odd));
+    const parts = { time: x.time && (x.time.daily ? ["growth"] : TIME_VIEWS).map((v) => timeViews[v](x.time, now)), taste: tasteChapter(x.taste, s, now), backlog: x.backlog && backlogChapter(x.backlog, now), dropped: x.dropped && droppedChapter(x.dropped, now), persona: personaChapter(x.persona, s, now),
+      end: [panel(h2(say("end.title")), longButton(now), button(say("end.sheet"), () => saveSheet(file)), p(say("end.sheetNote"), "note"), button(say("end.button"), choose), p(say("end.body"), "note"))] };
+    for (const [id, panels] of Object.entries(parts)) { $(id).replaceChildren(...(panels || [])); $(id).classList.toggle("hidden", !panels || !panels.length); }
+    $("story").classList.remove("hidden");
+    plots.forEach((q) => q.paint());
+    const shown = [...document.querySelectorAll("#story .chapter:not(.hidden)")];
+    $("nav").replaceChildren(...shown.filter((c) => c.id !== "end").map((c) => el("a", { href: `#${c.id}`, textContent: say(`sections.${c.id}`) })));
+    $("nav").classList.remove("hidden");
+    if ("IntersectionObserver" in window) observe(shown);
+  }
+
+  function count(e) {
+    const end = +e.dataset.count, t0 = performance.now();
+    const tick = (t) => { const k = Math.min(1, (t - t0) / 1100); e.textContent = num(Math.round(end * (1 - (1 - k) ** 4))); if (k < 1) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  }
+
+  function observe(chapters) {
+    const links = [...$("nav").children];
+    const where = new IntersectionObserver((es) => es.forEach((e) => {
+      if (!e.isIntersecting) return;
+      const st = getComputedStyle(e.target);
+      $("nav").style.setProperty("--nav", st.getPropertyValue("--bg")); $("nav").style.setProperty("--navink", st.getPropertyValue("--ink"));
+      links.forEach((a) => { const on = a.hash === `#${e.target.id}`; a.classList.toggle("on", on); if (on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+    }), { rootMargin: "0px 0px -98% 0px" });
+    [$("intro"), ...chapters].forEach((c) => where.observe(c));
+    watchers.push(where);
+    if (calm) return;
+    const seen = new IntersectionObserver((es) => es.forEach((e) => {
+      if (!e.isIntersecting) return;
+      seen.unobserve(e.target); e.target.classList.add("seen"); if (e.target.dataset.count) count(e.target);
+    }), { threshold: 0.15 });
+    document.querySelectorAll(".plot,.reveal,.big").forEach((e) => seen.observe(e));
+    watchers.push(seen);
+  }
+
+  let timer;
+  addEventListener("resize", () => { clearTimeout(timer); timer = setTimeout(() => { hideTip(); plots.forEach((q) => q.paint()); }, 150); });
+
+  /** Say what is wrong and offer another file on the spot, wherever on the page the reader is. */
+  function wrongFile(name, why) {
+    const box = $("wrong"), again = !$("story").classList.contains("hidden");
+    box.replaceChildren(el("h2", { id: "wrongTitle", textContent: say("wrongFile.title") }), p(say(why, { file: name })),
+      el("div", {}, button(say("wrongFile.button"), () => { box.close(); choose(); }), button(say(again ? "wrongFile.back" : "wrongFile.close"), () => box.close(), "plain")));
+    if (!box.open) box.showModal();
+  }
+
+  // Far more than any real shelf. Past this the charts would freeze the page, so the file is refused whole, not cut short.
+  const MAX_BYTES = 50e6, MAX_ROWS = 50000;
+  async function load(file) {
+    if (file.size > MAX_BYTES) return wrongFile(file.name, "wrongFile.tooBig");
+    try {
+      const now = C.shanghaiNow(), csv = C.readCSV(decode(await file.arrayBuffer())), odd = {};
+      if (!["status", "title"].every((k) => csv.header.includes(k))) return wrongFile(file.name, "wrongFile.notShelf");
+      if (!csv.rows.length && !csv.torn) return wrongFile(file.name, "wrongFile.empty");
+      if (csv.rows.length > MAX_ROWS) return wrongFile(file.name, "wrongFile.tooBig");
+      const rows = C.normalise(csv.rows, now, odd);
+      if (!rows.length) return wrongFile(file.name, "wrongFile.notShelf");
+      if ($("wrong").open) $("wrong").close();
+      const s = C.stats(rows, now);
+      render(s, Story.build(rows, s, now), now, { ...csv, name: file.name }, odd);
+      scrollTo({ top: 0, behavior: "instant" });
+    } catch { wrongFile(file.name, "wrongFile.broken"); }
+  }
+
+  start();
+  $("file").addEventListener("change", (e) => { if (e.target.files[0]) load(e.target.files[0]); e.target.value = ""; });
+  addEventListener("dragover", (e) => { e.preventDefault(); document.body.classList.add("over"); });
+  addEventListener("dragleave", (e) => { if (!e.relatedTarget) document.body.classList.remove("over"); });
+  addEventListener("drop", (e) => { e.preventDefault(); document.body.classList.remove("over"); if (e.dataTransfer.files[0]) load(e.dataTransfer.files[0]); });
+  window.SaowenWrapped = { load };   // for tests
+})();
+</script>
+</body>
+</html>

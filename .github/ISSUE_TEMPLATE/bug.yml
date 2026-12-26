@@ -1,0 +1,47 @@
+name: 反馈问题
+description: 导出或回顾页面不正常时，请用这个表格
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **这里的内容所有人都能看到。** 请不要附上真实的 CSV 文件、Cookie、密码、用户编号，或带有书名、评论等个人内容的截图。
+        安全问题请先看 SECURITY.md，不要在这里写细节。
+  - type: dropdown
+    id: where
+    attributes:
+      label: 哪一步出了问题
+      options:
+        - 安装书签
+        - 导出书架
+        - 打开回顾页面
+        - 保存卡片或长图
+        - 其他
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: 发生了什么
+      description: 你做了什么，看到了什么提示。提示里如果有个人内容，请先删掉。
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: 设备和浏览器
+      placeholder: 例如：Windows 11，Chrome
+  - type: dropdown
+    id: demo
+    attributes:
+      label: 用 demo.csv 打开回顾页面，也有同样的问题吗
+      options:
+        - 有
+        - 没有
+        - 没试过，或者和回顾页面无关
+  - type: checkboxes
+    id: private
+    attributes:
+      label: 发出之前
+      options:
+        - label: 我没有附上真实的 CSV、Cookie、密码或带有个人内容的截图
+          required: true

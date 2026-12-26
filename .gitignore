@@ -1,0 +1,11 @@
+# 书架导出和生成的图片是个人数据，不要上传。只有虚构的 demo.csv 例外。
+*.csv
+!/demo.csv
+*.xlsx
+*.xls
+*.png
+*.jpg
+*.har
+*.zip
+.env*
+.DS_Store
